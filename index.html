@@ -105,7 +105,7 @@ button.link{background:none;color:var(--teal);padding:0;min-height:44px;text-dec
 .cmp{display:grid;gap:14px;margin-top:16px;max-width:560px}.cmp div.b{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:5px}.cmp div.b i{display:block;height:100%;background:var(--teal)}.cmp div.b.s i{background:var(--soft)}
 </style>
 <section id="v-me" hidden><div class="wrap sec"><div class="ttl"><h1>הדרך שלי</h1><img class="mk" src="img/logo.png" alt=""></div><div class="big"><b id="cnt">0</b><span>ימי תרגול מתוך 30</span></div><div class="dots" id="dots" aria-hidden="true"></div>
-<h2>הבדיקה של הבוקר</h2><p class="soft" style="margin-top:6px">חצי דקה, כל בוקר. על הלילה שעבר ועל אתמול בערב.</p><div id="qs"></div><p class="soft" id="q-ok" style="margin-top:12px"></p>
+<h2>הבדיקה של הבוקר</h2><p class="soft" style="margin-top:6px">חצי דקה, כל בוקר אחרי שקמים. על הלילה שעבר ועל אתמול.</p><div id="qs"></div><p class="soft" id="q-ok" style="margin-top:12px"></p>
 <h2 style="margin-top:34px">השינה שלי, שבועיים אחרונים</h2><div class="chart" id="chart"></div>
 <h2 style="margin-top:34px">מה משפיע עליי</h2><p class="soft" id="ins-sub" style="margin-top:6px"></p><div class="cmp" id="ins"></div>
 <div id="me-hab"></div><div id="me-course"></div>
@@ -278,7 +278,7 @@ const D=[
 ['רגע להירגע, שוב','יום קל: אותה הקלטה, שלושה שבועות אחרי.',{r:0},['מקשיבים להקלטה של אדם.','שמים לב אם קל יותר להאט מאשר בהתחלה.']],
 ['לחבר הרגל להרגל','זה היום החשוב בתוכנית. הרגל חדש נשאר כשמחברים אותו למשהו שכבר קורה ממילא.',{},['למה זה עובד: את הקפה של הבוקר אתם לא שוכחים. אם התרגול בא תמיד מיד אחרי הקפה, הקפה עצמו מזכיר לכם. לא צריך כוח רצון ולא תזכורות.','המשפט הוא: "אחרי ש___, אני ___". למשל: "אחרי שאני מוזג קפה בבוקר, אני נושם 3 דקות." או: "אחרי שאני מצחצח שיניים בערב, הטלפון יוצא מהחדר."','מתחילים קטן. דקה אחת שקורית כל יום עדיפה על עשרים דקות שקורות לפעמים.','בוחרים שני תרגולים שעבדו לכם, וכותבים אותם כאן למטה. זה נשמר אצלכם, ומחכה לכם ב"הדרך שלי".']],
 ['סיימתם. ומתחילים','היום מסתכלים אחורה, וממשיכים קדימה.',{b:['calm',5]},['חמש דקות נשימה, כמו ביום הראשון.','נכנסים ל"הדרך שלי" ורואים מה השתנה מהשבוע הראשון.','ממשיכים מחר עם שני ההרגלים שבחרתם.']]];
-const Q=[['sleep','איך ישנתם הלילה?','גרוע','מצוין'],['energy','כמה אנרגיה יש לכם היום?','מעט','הרבה'],['calm','כמה רגועים אתם היום?','לחוצים','רגועים']];
+const Q=[['sleep','איך ישנתם הלילה?','גרוע','מצוין'],['energy','איך קמתם הבוקר?','עייפים מאוד','רעננים'],['calm','איך היה אתמול מבחינת לחץ?','לחוץ מאוד','רגוע']];
 const YN=[['alc','שתיתם אלכוהול אתמול?','אחרי ערב עם אלכוהול','בלי אלכוהול','השינה שלי ואלכוהול'],['caf','שתיתם קפה אחרי הצהריים אתמול?','עם קפה אחר הצהריים','בלי קפה אחר הצהריים','השינה שלי וקפה'],['scr','היה מסך בחצי השעה לפני השינה?','עם מסך לפני השינה','בלי מסך לפני השינה','השינה שלי ומסכים'],['read','קראתם ספר לפני השינה?','עם ספר לפני השינה','בלי ספר','השינה שלי וקריאה']];
 let st={done:{},log:{}};try{const s=JSON.parse(localStorage.getItem('adam30')||'null');if(s)st={...st,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem('adam30',JSON.stringify(st))}catch(e){}};
@@ -316,7 +316,7 @@ function draw(){
  const E=Object.values(st.log).filter(e=>e.sleep!=null),avg=a=>a.reduce((x,y)=>x+y,0)/a.length,f1=v=>v.toFixed(1);
  const bar=(v,s,t)=>`<div><span class="soft">${t}: ${f1(v)}</span><div class="b ${s}"><i style="width:${v*20}%"></i></div></div>`;
  const ins=YN.map(q=>{const y=E.filter(e=>e[q[0]]===1).map(e=>e.sleep),n=E.filter(e=>e[q[0]]===0).map(e=>e.sleep);return y.length>=2&&n.length>=2?`<div><h3>${q[4]}</h3>${bar(avg(y),'s',q[2])}${bar(avg(n),'',q[3])}</div>`:''}).join('');
- let wk1='';if(E.length>=10){const ks=Object.keys(st.log).filter(k=>st.log[k].sleep!=null).sort(),A=ks.slice(0,7).map(k=>st.log[k]),Z=ks.slice(-7).map(k=>st.log[k]);wk1=Q.map(q=>`<div><h3>${{sleep:'שינה',energy:'אנרגיה',calm:'רוגע'}[q[0]]}: שבוע ראשון מול אחרון</h3>${bar(avg(A.map(e=>e[q[0]]||0)),'s','שבוע ראשון')}${bar(avg(Z.map(e=>e[q[0]]||0)),'','שבוע אחרון')}</div>`).join('')}
+ let wk1='';if(E.length>=10){const ks=Object.keys(st.log).filter(k=>st.log[k].sleep!=null).sort(),A=ks.slice(0,7).map(k=>st.log[k]),Z=ks.slice(-7).map(k=>st.log[k]);wk1=Q.map(q=>`<div><h3>${{sleep:'שינה',energy:'רעננות בבוקר',calm:'רוגע במהלך היום'}[q[0]]}: שבוע ראשון מול אחרון</h3>${bar(avg(A.map(e=>e[q[0]]||0)),'s','שבוע ראשון')}${bar(avg(Z.map(e=>e[q[0]]||0)),'','שבוע אחרון')}</div>`).join('')}
  $('ins').innerHTML=wk1+ins;$('ins-sub').textContent=ins||wk1?'מהתשובות שלכם בלבד, ממוצע הדירוג מ-1 עד 5.':`אחרי כמה בקרים של בדיקה יופיע כאן, מהנתונים שלכם, איך אלכוהול, קפה, מסך וקריאה משפיעים על השינה שלכם. עד עכשיו: ${E.length} בקרים.`;
 }
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
