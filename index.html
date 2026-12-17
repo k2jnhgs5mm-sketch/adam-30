@@ -44,9 +44,17 @@ button.ghost,a.ghost{background:var(--mint);color:var(--ink)}
 .sec{padding-block:28px}.steps{padding-inline-start:1.3em;display:grid;gap:8px;margin-top:12px}.steps::marker,.steps li::marker{font-weight:800;color:var(--teal)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .rem input{font:inherit;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+#lock{position:fixed;inset:0;z-index:20;background:radial-gradient(120% 70% at 50% 30%,#1f5a5c 0%,#16324f 62%,#0f2236 100%);color:#fff;display:grid;place-items:center;padding:24px;overflow:auto}
+.lk{max-width:420px;width:100%;text-align:center;display:grid;gap:14px}.lk img{width:110px;height:110px;border-radius:50%;background:#fff;padding:2px;margin:auto}.lk p{color:#d5e5ea}
+#lk-f{display:grid;gap:10px;margin-top:6px}#lk-c{font:inherit;font-size:22px;font-weight:700;letter-spacing:2px;text-align:center;padding:12px;border-radius:14px;border:2px solid #4d7291;background:#0f2236;color:#fff;min-height:56px}#lk-f button,.go2{background:var(--hot)!important;color:#16202b!important;min-height:56px;font-size:19px}
+.lk-e{color:#ffb4a2!important;min-height:1.5em;font-weight:700}.lk-s{font-size:15px}.lk-s a{color:#b9dcd9}
 .note{background:var(--mint);border-radius:16px;padding:16px 18px;margin-top:22px;font-size:16px}
 @media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.ph{max-width:none;aspect-ratio:16/10;object-position:var(--p2);grid-row:2}.hero .wrap>div:last-child{grid-row:3}.go{max-width:none}.hab .pair{grid-template-columns:1fr}}
 </style>
+<div id="lock" hidden><div class="lk"><img src="img/logo.png" alt="הלוגו של אדם ברוטמן"><h1>30 יום עם אדם</h1>
+<div id="lk-in"><p>הקלידו את קוד הכניסה שקיבלתם מאדם.</p><form id="lk-f"><input id="lk-c" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="הקוד שלכם" aria-label="קוד כניסה"><button>כניסה</button></form><p class="lk-e" id="lk-e" role="alert"></p></div>
+<div id="lk-out" hidden><p>תקופת הגישה של הקוד הזה הסתיימה. תודה שהייתם איתי 🙏</p><p>רוצים להמשיך? בקורס הדיגיטלי המלא שלי, הדרך הבריאה, יש עוד הרבה.</p><div class="row" style="justify-content:center"><a class="btn go2" href="https://adambrutmann.com/" target="_blank" rel="noopener">לקורס הדרך הבריאה</a><a class="btn" href="https://wa.me/972544238899" target="_blank" rel="noopener">לכתוב לאדם</a></div><button class="link" id="lk-new" style="color:#b9dcd9">יש לי קוד חדש</button></div>
+<p class="lk-s">אין לכם קוד? <a href="https://wa.me/972544238899" target="_blank" rel="noopener">כתבו לאדם בוואטסאפ</a></p></div></div>
 <main>
 <section id="v-today">
   <div class="hero"><div class="wrap">
@@ -389,8 +397,22 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(a.pace&&P){hush();openB(P.id,P.min,+a.pace)}
  else if(a.vid){if(P?.run)play();openV(a.vid,a.vt)}
  else if(a.q){const s=`[data-q="${a.q}"][data-n="${a.n}"]`;(st.log[today()]??={})[a.q]=+a.n;save();draw();document.querySelector(s)?.focus()}});
-let arm=0;$('reset').onclick=e=>{const b=e.currentTarget;if(!arm){arm=setTimeout(()=>{arm=0;b.textContent='איפוס ההתקדמות'},5000);b.textContent='למחוק הכול? לחצו שוב';return}clearTimeout(arm);arm=0;st={done:{},log:{}};shown=null;save();draw();b.textContent='איפוס ההתקדמות'};
-const hiOpen=()=>{try{$('hi').showModal()}catch(e){}};$('hi-go').onclick=()=>$('hi').close();$('hi').addEventListener('close',()=>{st.hi=1;save()});$('hi-again').onclick=hiOpen;if(!st.hi)hiOpen();
+let arm=0;$('reset').onclick=e=>{const b=e.currentTarget;if(!arm){arm=setTimeout(()=>{arm=0;b.textContent='איפוס ההתקדמות'},5000);b.textContent='למחוק הכול? לחצו שוב';return}clearTimeout(arm);arm=0;st={done:{},log:{},key:st.key,hi:1};shown=null;save();draw();b.textContent='איפוס ההתקדמות'};
+const hiOpen=()=>{try{$('hi').showModal()}catch(e){}};$('hi-go').onclick=()=>$('hi').close();$('hi').addEventListener('close',()=>{st.hi=1;save()});$('hi-again').onclick=hiOpen;
+// access codes: sha256 of the code (upper case, no spaces or dashes) -> last valid day ('' = no end)
+const CODES={
+ '9aab6ebc5c6d7f52e00ab4c8d7789d2717180b3c21eada164027f17249899390':'', // Adam's own code
+ '57dd4554cdeeb9b19cd05a47eedc173d8488b5525270db1c8f2d552110030ab9':'2027-03-31' // first workshop
+};
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const live=k=>k in CODES&&(!CODES[k]||today()<=CODES[k]);
+function gate(){const k=st.key,ok=k&&live(k),out=k&&k in CODES&&!ok;$('lock').hidden=!!ok;$('lk-in').hidden=out;$('lk-out').hidden=!out;if(ok&&!st.hi)hiOpen();else if(!ok)setTimeout(()=>!out&&$('lk-c').focus(),50)}
+$('lk-f').onsubmit=async e=>{e.preventDefault();const v=$('lk-c').value.toUpperCase().replace(/[\s\-_]/g,'');if(!v)return;let k='';try{k=await sha(v)}catch(x){}
+ if(!(k in CODES)){$('lk-e').textContent='הקוד לא נכון. בודקים שוב, או כותבים לאדם.';return}
+ if(!live(k)){$('lk-e').textContent='תקופת הגישה של הקוד הזה הסתיימה.';return}
+ st.key=k;save();$('lk-e').textContent='';gate()};
+$('lk-new').onclick=()=>{delete st.key;save();$('lk-c').value='';gate()};
+gate();
 const VW=['today','plan','practice','me'];let goTo=null;
 function show(v){const dm=/^day-(\d+)$/.exec(v);if(dm){const n=Math.min(30,Math.max(1,+dm[1]));shown=n-1;draw();v='today'}if(!VW.includes(v))v='today';VW.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const g=goTo&&$(goTo);goTo=null;g?g.scrollIntoView():scrollTo(0,0)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
