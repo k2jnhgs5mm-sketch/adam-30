@@ -43,6 +43,7 @@ button.ghost,a.ghost{background:var(--mint);color:var(--ink)}
 @keyframes br{0%,100%{transform:scale(.72)}40%{transform:scale(1)}}
 .sec{padding-block:28px}.steps{padding-inline-start:1.3em;display:grid;gap:8px;margin-top:12px}.steps::marker,.steps li::marker{font-weight:800;color:var(--teal)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.rem input{font:inherit;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
 .note{background:var(--mint);border-radius:16px;padding:16px 18px;margin-top:22px;font-size:16px}
 @media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.ph{max-width:none;aspect-ratio:16/10;object-position:var(--p2);grid-row:2}.hero .wrap>div:last-child{grid-row:3}.go{max-width:none}.hab .pair{grid-template-columns:1fr}}
 </style>
@@ -59,6 +60,7 @@ button.ghost,a.ghost{background:var(--mint);color:var(--ink)}
     <div id="t-course" hidden></div>
     <div class="note" id="t-check" hidden><b>בוקר טוב.</b> עוד לא מילאתם את הבדיקה של היום, חצי דקה. <a href="#me" style="color:var(--teal);font-weight:700">לבדיקה</a></div>
     <div class="note" id="t-week"></div>
+    <div class="note rem" id="t-rem"><b>תזכורת יומית.</b> בוחרים שעה, ו-30 תזכורות נכנסות ליומן בטלפון. בכל אחת כתוב התרגול של אותו יום, עם קישור ישר אליו.<div class="row" style="margin-top:12px;align-items:center"><label style="display:flex;align-items:center;gap:8px;font-weight:700">שעה <input type="time" value="08:00" class="rt"></label><button class="ral">להוסיף ליומן</button></div><p class="soft rok" style="margin-top:8px;font-size:15px" hidden>נשלח ליומן. אם נפתח קובץ, לוחצים עליו ובוחרים "הוספה" או "ייבוא".</p></div>
     <div class="note"><b>לפני שמתחילים.</b> מתרגלים בישיבה או בשכיבה, לא בנהיגה ולא במים. אם מופיעים סחרחורת, כאב או אי-נוחות, עוצרים וחוזרים לנשימה רגילה. בהיריון, אחרי ניתוח או עם מצב רפואי, מתייעצים קודם עם רופא. התוכנית אינה תחליף לטיפול רפואי או נפשי.</div>
   </div>
 </section>
@@ -108,7 +110,7 @@ button.link{background:none;color:var(--teal);padding:0;min-height:44px;text-dec
 <h2>הבדיקה של הבוקר</h2><p class="soft" style="margin-top:6px">חצי דקה, כל בוקר אחרי שקמים. על הלילה שעבר ועל אתמול.</p><div id="qs"></div><p class="soft" id="q-ok" style="margin-top:12px"></p>
 <h2 style="margin-top:34px">השינה שלי, שבועיים אחרונים</h2><div class="chart" id="chart"></div>
 <h2 style="margin-top:34px">מה משפיע עליי</h2><p class="soft" id="ins-sub" style="margin-top:6px"></p><div class="cmp" id="ins"></div>
-<div id="me-hab"></div><div id="me-course"></div>
+<div id="me-hab"></div><div class="note rem" id="me-rem"><b>תזכורת יומית.</b> בוחרים שעה, ו-30 תזכורות נכנסות ליומן בטלפון. בכל אחת כתוב התרגול של אותו יום, עם קישור ישר אליו.<div class="row" style="margin-top:12px;align-items:center"><label style="display:flex;align-items:center;gap:8px;font-weight:700">שעה <input type="time" value="08:00" class="rt"></label><button class="ral">להוסיף ליומן</button></div><p class="soft rok" style="margin-top:8px;font-size:15px" hidden>נשלח ליומן. אם נפתח קובץ, לוחצים עליו ובוחרים "הוספה" או "ייבוא".</p></div><div id="me-course"></div>
 <div class="note"><b>פרטי לגמרי.</b> הסימונים והתשובות נשמרים רק בדפדפן הזה. אדם ואף אחד אחר לא רואים אותם. אם מוחקים את נתוני הדפדפן או מחליפים מכשיר, הם לא עוברים.</div>
 <div class="note"><b>להוסיף למסך הבית.</b> באייפון: כפתור השיתוף בספארי, ואז "הוספה למסך הבית". באנדרואיד: התפריט של כרום, ואז "הוספה למסך הבית".</div>
 <div class="who" style="margin-top:34px"><img class="av" src="img/adam.jpg" alt="אדם ברוטמן"><div><h2>יש שאלה? כתבו לי</h2><p class="soft" style="margin-top:6px">אדם ברוטמן, מאמן כושר, מטפל שיאצו ומנחה סדנאות נשימה. וואטסאפ: <span dir="ltr" style="white-space:nowrap">054-423-8899</span></p><button class="link" id="hi-again">המכתב שלי אליכם</button></div></div>
@@ -243,7 +245,7 @@ const W=[
  ['נשימה ושחרור','השבוע אנחנו רק מאטים. מכניסים אוויר מהאף, מוציאים לאט מהפה, וקצת זמזום. חמש דקות ביום שוות יותר מחצי שעה פעם בשבוע.'],
  ['שינה','שינה טובה מתחילה כמה שעות לפני המיטה. השבוע נבנה יחד סוף קבוע ליום: פחות מסכים, קצת כתיבה, והטלפון נשאר מחוץ לחדר השינה.'],
  ['תנועה ושחרור','הגוף שלנו נבנה כדי לזוז. השבוע אני מראה לכם בסרטונים קצרים תרגילים פשוטים, בלי ציוד. כמה דקות ביום.'],
- ['לחץ ומיקוד','לחץ הוא חלק מהחיים. השבוע נלמד לזהות אותו מוקדם, ולהשתמש בנשימה, במגע ובדמיון ברגע האמת.'],
+ ['לחץ ומיקוד','לחץ הוא חלק מהחיים. השבוע נלמד לזהות אותו מוקדם, ולהשתמש בנשימה, בתנועה ובדמיון ברגע האמת.'],
  ['ממשיכים הלאה','לא צריך לשמור על הכול. בחרו שני הרגלים שעבדו לכם, והחליטו מתי הם קורים.']];
 // week photos: file, crop on wide screens (4:5), crop on phones (16:10), description
 const PH=[['breath','50% 30%','50% 18%','אדם יושב על הדשא, יד על החזה ויד על הבטן, ונושם'],['rest','50% 55%','50% 56%','משתתפים שוכבים על מזרנים בהרפיה, ואדם מנחה אותם מול הים'],['move','62% 50%','60% 25%','אדם במגרש משחקים ליד הים, רגליים באוויר'],['calm','50% 22%','50% 14%','אדם יושב בעיניים עצומות ונושם בשקט'],['peak','42% 25%','50% 22%','אדם מחזיק דגל אנושי בראש מתקן חבלים מעל הים']];
@@ -390,8 +392,21 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 let arm=0;$('reset').onclick=e=>{const b=e.currentTarget;if(!arm){arm=setTimeout(()=>{arm=0;b.textContent='איפוס ההתקדמות'},5000);b.textContent='למחוק הכול? לחצו שוב';return}clearTimeout(arm);arm=0;st={done:{},log:{}};shown=null;save();draw();b.textContent='איפוס ההתקדמות'};
 const hiOpen=()=>{try{$('hi').showModal()}catch(e){}};$('hi-go').onclick=()=>$('hi').close();$('hi').addEventListener('close',()=>{st.hi=1;save()});$('hi-again').onclick=hiOpen;if(!st.hi)hiOpen();
 const VW=['today','plan','practice','me'];let goTo=null;
-function show(v){if(!VW.includes(v))v='today';VW.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const g=goTo&&$(goTo);goTo=null;g?g.scrollIntoView():scrollTo(0,0)}
+function show(v){const dm=/^day-(\d+)$/.exec(v);if(dm){const n=Math.min(30,Math.max(1,+dm[1]));shown=n-1;draw();v='today'}if(!VW.includes(v))v='today';VW.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const g=goTo&&$(goTo);goTo=null;g?g.scrollIntoView():scrollTo(0,0)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
+const APP=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent|localhost/.test(location.hostname)?location.origin+location.pathname:'https://k2jnhgs5mm-sketch.github.io/adam-30/';
+function ics(hm){const[hh,mm]=hm.split(':').map(Number),p=n=>String(n).padStart(2,'0'),e=t=>String(t).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+ const fold=l=>{const c=[...l],o=[];for(let i=0;i<c.length;i+=30)o.push(c.slice(i,i+30).join(''));return o.join('\r\n ')};
+ const st0=cur(),d0=new Date(),now=new Date();if(d0.getHours()*60+d0.getMinutes()>=hh*60+mm)d0.setDate(d0.getDate()+1);
+ const stamp=now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//adam30//he','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+ for(let i=st0,k=0;i<30;i++,k++){const t=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+k,hh,mm),t2=new Date(t.getTime()+6e5),f=x=>`${x.getFullYear()}${p(x.getMonth()+1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`,u=APP+'#day-'+(i+1);
+  L.push('BEGIN:VEVENT',`UID:adam30-${f(t)}-${i+1}@adam30`,`DTSTAMP:${stamp}`,`DTSTART:${f(t)}`,`DTEND:${f(t2)}`,
+   fold(`SUMMARY:${e(`יום ${i+1} עם אדם: ${D[i][0]}`)}`),fold(`DESCRIPTION:${e(`${D[i][1]}\nלתרגול של היום: ${u}`)}`),fold(`URL:${u}`),'BEGIN:VALARM','ACTION:DISPLAY',fold(`DESCRIPTION:${e(`יום ${i+1}: ${D[i][0]}`)}`),'TRIGGER:PT0M','END:VALARM','END:VEVENT')}
+ L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n'}
+document.addEventListener('click',e=>{const b=e.target.closest('.ral');if(!b)return;const box=b.closest('.rem'),hm=box.querySelector('.rt').value||'08:00',txt=ics(hm);
+ const a=document.createElement('a');a.href=/iPhone|iPad|iPod/.test(navigator.userAgent)?'data:text/calendar;charset=utf-8,'+encodeURIComponent(txt):URL.createObjectURL(new Blob([txt],{type:'text/calendar;charset=utf-8'}));a.download='30-yom-im-adam.ics';document.body.appendChild(a);a.click();a.remove();
+ st.cal=hm;save();box.querySelector('.rok').hidden=false;setTimeout(()=>{$('t-rem').hidden=true},6000)});
+$('t-rem').hidden=!!st.cal;
 draw();show(location.hash.slice(1));
 }
 </script>
