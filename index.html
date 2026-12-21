@@ -35,6 +35,7 @@ button.ghost,a.ghost{background:var(--mint);color:var(--ink)}
 .ph{width:100%;max-width:340px;aspect-ratio:4/5;object-fit:cover;object-position:var(--p1);border-radius:22px;margin:auto;display:block;background:#24466a}
 .av{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
 .who{display:flex;gap:12px;align-items:flex-start}.who>div{flex:1}
+.vcard{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:10px 12px;border:0;border-radius:16px;background:rgba(255,255,255,.14);color:inherit;font:inherit;text-align:right;cursor:pointer}.vcard b{display:block;font-size:1.02rem}.vcard small{opacity:.8}.vp{flex:none;width:44px;height:44px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center}.vp svg{width:22px;height:22px;margin-right:-2px}
 .wkph{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;margin:6px 0 10px;display:block}
 .course img{width:calc(100% + 44px);margin:-22px -22px 16px;aspect-ratio:2/1;object-fit:cover;object-position:50% 35%;display:block;border-radius:20px 20px 0 0;max-width:none}
 .course{overflow:hidden}
@@ -61,6 +62,7 @@ button.ghost,a.ghost{background:var(--mint);color:var(--ink)}
     <div class="top"><span class="brand"><img src="img/logo.png" alt="">30 יום עם אדם</span><span id="dayno">יום 1 מתוך 30</span></div>
     <img class="ph" id="t-ph" alt="">
     <div><h1 id="t-title">חמש דקות של נשימה איטית</h1><p id="t-why"></p></div>
+    <button class="vcard" id="t-vid" hidden><span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b id="t-vt"></b><small>דקה אחת</small></span></button>
   </div></div>
   <div class="wrap sec"><h2>איך עושים את זה</h2><ol class="steps" id="t-steps"></ol><div id="t-hab"></div>
     <button class="go" id="t-go">מתחילים</button>
@@ -258,7 +260,7 @@ const W=[
 // week photos: file, crop on wide screens (4:5), crop on phones (16:10), description
 const PH=[['breath','50% 30%','50% 18%','אדם יושב על הדשא, יד על החזה ויד על הבטן, ונושם'],['rest','50% 55%','50% 56%','משתתפים שוכבים על מזרנים בהרפיה, ואדם מנחה אותם מול הים'],['move','62% 50%','60% 25%','אדם במגרש משחקים ליד הים, רגליים באוויר'],['calm','50% 22%','50% 14%','אדם יושב בעיניים עצומות ונושם בשקט'],['peak','42% 25%','50% 22%','אדם מחזיק דגל אנושי בראש מתקן חבלים מעל הים']];
 const D=[
-['חמש דקות של נשימה איטית','מתחילים בפשוט: מכניסים אוויר מהאף, ומוציאים מהפה לאט יותר.',{b:['calm',5]},['יושבים בנוחות, שתי כפות רגליים על הרצפה.','שואפים מהאף 4 שניות, נושפים מהפה 6 שניות.','אם הקצב ארוך מדי, מקצרים. לא מתאמצים.']],
+['חמש דקות של נשימה איטית','מתחילים בפשוט: מכניסים אוויר מהאף, ומוציאים מהפה לאט יותר.',{b:['calm',5],vid:['vid/open.mp4','סרטון פתיחה מאדם']},['קודם רואים את סרטון הפתיחה שלי, דקה אחת.','יושבים בנוחות, שתי כפות רגליים על הרצפה.','שואפים מהאף 4 שניות, נושפים מהפה 6 שניות.','אם הקצב ארוך מדי, מקצרים. לא מתאמצים.']],
 ['נשימה אל הבטן','יד על הבטן עוזרת לשים לב לאן האוויר מגיע.',{b:['calm',3],demo:'vid/belly.mp4'},['קודם רואים את הסרטון הקצר שלי, חצי דקה.','יד אחת על החזה, יד אחת על הבטן.','שואפים מהאף: היד התחתונה זזה, העליונה כמעט לא.','נושפים לאט מהפה, הכתפיים רפויות.']],
 ['זמזום בנשיפה','זמזום שקט מאריך את הנשיפה מעצמו, והגוף נרגע.',{b:['hum',3]},['יושבים בנוחות, פה סגור, לשון רכה.','שואפים דרך האף, 4 שניות.','נושפים דרך האף עם זמזום שקט, "מממ", 8 שניות. מרגישים את הרטט בפנים ובחזה.','לא צריך חזק. זמזום רך, כמו דבורה רחוקה. אם האוויר נגמר מוקדם, מקצרים.']],
 ['נשימה לפני הטלפון','נותנים ליום להתחיל לפני ההודעות.',{b:['even',3]},['לפני שפותחים את הטלפון בבוקר, מפעילים את התרגול.','שואפים מהאף 5 שניות, נושפים מהפה 5 שניות.','בסוף מחליטים מה הדבר האחד החשוב היום.']],
@@ -287,7 +289,7 @@ const D=[
 ['מילה טובה','יום קל: גם קשר אנושי הוא הרגל בריא.',{},['כותבים הודעה לאדם אחד שעזר לכם השבוע.','קונקרטי: מה הוא עשה, ולמה זה עזר.']],
 ['רגע להירגע, שוב','יום קל: אותה הקלטה, שלושה שבועות אחרי.',{r:0},['מקשיבים להקלטה של אדם.','שמים לב אם קל יותר להאט מאשר בהתחלה.']],
 ['לחבר הרגל להרגל','זה היום החשוב בתוכנית. הרגל חדש נשאר כשמחברים אותו למשהו שכבר קורה ממילא.',{},['למה זה עובד: את הקפה של הבוקר אתם לא שוכחים. אם התרגול בא תמיד מיד אחרי הקפה, הקפה עצמו מזכיר לכם. לא צריך כוח רצון ולא תזכורות.','המשפט הוא: "אחרי ש___, אני ___". למשל: "אחרי שאני מוזג קפה בבוקר, אני נושם 3 דקות." או: "אחרי שאני מצחצח שיניים בערב, הטלפון יוצא מהחדר."','מתחילים קטן. דקה אחת שקורית כל יום עדיפה על עשרים דקות שקורות לפעמים.','בוחרים שני תרגולים שעבדו לכם, וכותבים אותם כאן למטה. זה נשמר אצלכם, ומחכה לכם ב"הדרך שלי".']],
-['סיימתם. ומתחילים','היום מסתכלים אחורה, וממשיכים קדימה.',{b:['calm',5]},['חמש דקות נשימה, כמו ביום הראשון.','נכנסים ל"הדרך שלי" ורואים מה השתנה מהשבוע הראשון.','ממשיכים מחר עם שני ההרגלים שבחרתם.']]];
+['סיימתם. ומתחילים','היום מסתכלים אחורה, וממשיכים קדימה.',{b:['calm',5],vid:['vid/close.mp4','סרטון סיום מאדם']},['קודם רואים את סרטון הסיום שלי, דקה אחת.','חמש דקות נשימה, כמו ביום הראשון.','נכנסים ל"הדרך שלי" ורואים מה השתנה מהשבוע הראשון.','ממשיכים מחר עם שני ההרגלים שבחרתם.']]];
 const Q=[['sleep','איך ישנתם הלילה?','גרוע','מצוין'],['energy','איך קמתם הבוקר?','עייפים מאוד','רעננים'],['calm','איך היה אתמול מבחינת לחץ?','לחוץ מאוד','רגוע']];
 const YN=[['alc','שתיתם אלכוהול אתמול?','אחרי ערב עם אלכוהול','בלי אלכוהול','השינה שלי ואלכוהול'],['caf','שתיתם קפה אחרי הצהריים אתמול?','עם קפה אחר הצהריים','בלי קפה אחר הצהריים','השינה שלי וקפה'],['scr','היה מסך בחצי השעה לפני השינה?','עם מסך לפני השינה','בלי מסך לפני השינה','השינה שלי ומסכים'],['read','קראתם ספר לפני השינה?','עם ספר לפני השינה','בלי ספר','השינה שלי וקריאה']];
 let st={done:{},log:{}};try{const s=JSON.parse(localStorage.getItem('adam30')||'null');if(s)st={...st,...s}}catch(e){}
@@ -313,6 +315,7 @@ function draw(){
  o.replaceWith(n);
  $('t-done').textContent=f?'ביטול הסימון':'סימון היום כבוצע';$('t-done').onclick=()=>mark(i,!f);
  $('t-next').hidden=!f||i>28;$('t-next').onclick=()=>{shown=i+1;draw();scrollTo(0,0)};
+ const vv=d[2].vid;$('t-vid').hidden=!vv;if(vv){$('t-vt').textContent=vv[1];$('t-vid').onclick=()=>openV(vv[0],vv[1])}
  $('t-demo').hidden=!d[2].demo;$('t-demo').onclick=()=>openV(d[2].demo,d[0]);
  $('t-back').hidden=i===c;$('t-back').onclick=()=>{shown=null;draw();scrollTo(0,0)};
  $('weeks').innerHTML=W.map((w,k)=>`<div class="wk"><h2>${k<4?`שבוע ${k+1}: `:''}${w[0]}</h2><img class="wkph" src="img/${PH[k][0]}.jpg" style="object-position:${PH[k][2]}" alt="${PH[k][3]}" loading="lazy"><p class="soft">${w[1]}</p><div class="days">${D.map((d,i)=>wk(i)!==k?'':`<button class="day ${st.done[i]?'on':''} ${i===c?'now':''}" data-d="${i}"><b>${i+1}${st.done[i]?tick:''}</b>${d[0]}</button>`).join('')}</div></div>`).join('');
