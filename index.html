@@ -64,11 +64,11 @@ button.ghost,a.ghost{background:var(--mint);color:var(--ink)}
     <div><h1 id="t-title">חמש דקות של נשימה איטית</h1><p id="t-why"></p></div>
     <button class="vcard" id="t-vid" hidden><span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b id="t-vt"></b><small>דקה אחת</small></span></button>
   </div></div>
-  <div class="wrap sec"><h2>איך עושים את זה</h2><ol class="steps" id="t-steps"></ol><div id="t-hab"></div>
+  <div class="wrap sec"><div class="quest" id="t-quest"></div><h2 id="t-how">איך עושים את זה</h2><ol class="steps" id="t-steps"></ol><div id="t-hab"></div>
     <button class="go" id="t-go">מתחילים</button>
     <div class="row"><button class="ghost" id="t-demo" hidden>לראות את אדם מדגים</button><button class="ghost" id="t-done">סימון היום כבוצע</button><button class="ghost" id="t-next" hidden>ליום הבא</button><button class="ghost" id="t-back" hidden>חזרה ליום שלי</button></div>
     <div id="t-course" hidden></div>
-    <div class="note" id="t-check" hidden><b>בוקר טוב.</b> עוד לא מילאתם את הבדיקה של היום, חצי דקה. <a href="#me" style="color:var(--teal);font-weight:700">לבדיקה</a></div>
+    <div class="note" id="t-check" hidden data-off><b>בוקר טוב.</b> עוד לא מילאתם את הבדיקה של היום, חצי דקה. <a href="#me" style="color:var(--teal);font-weight:700">לבדיקה</a></div>
     <div class="note" id="t-week"></div>
     <div class="note rem" id="t-rem"><b>תזכורת יומית.</b> בוחרים שעה, ו-30 תזכורות נכנסות ליומן בטלפון. בכל אחת כתוב התרגול של אותו יום, עם קישור ישר אליו.<div class="row" style="margin-top:12px;align-items:center"><label style="display:flex;align-items:center;gap:8px;font-weight:700">שעה <input type="time" value="08:00" class="rt"></label><button class="ral">להוסיף ליומן</button></div><p class="soft rok" style="margin-top:8px;font-size:15px" hidden>נשלח ליומן. אם נפתח קובץ, לוחצים עליו ובוחרים "הוספה" או "ייבוא".</p></div>
     <div class="note"><b>לפני שמתחילים.</b> מתרגלים בישיבה או בשכיבה, לא בנהיגה ולא במים. אם מופיעים סחרחורת, כאב או אי-נוחות, עוצרים וחוזרים לנשימה רגילה. בהיריון, אחרי ניתוח או עם מצב רפואי, מתייעצים קודם עם רופא. התוכנית אינה תחליף לטיפול רפואי או נפשי.</div>
@@ -83,7 +83,7 @@ button.ghost,a.ghost{background:var(--mint);color:var(--ink)}
 .day.on{background:var(--mint)}.day.now{box-shadow:inset 0 0 0 3px var(--hot)}
 .day svg{width:22px;height:22px}
 </style>
-<section id="v-plan" hidden><div class="wrap sec"><div class="ttl"><h1>התוכנית</h1><img class="mk" src="img/logo.png" alt=""></div><p class="soft" style="margin-top:8px">תרגול אחד ביום. פספסתם? ממשיכים מאיפה שעצרתם.</p><div id="weeks"></div></div></section>
+<section id="v-plan" hidden><div class="wrap sec"><div class="ttl"><h1>התוכנית</h1><img class="mk" src="img/logo.png" alt=""></div><details class="how" id="how"><summary>ככה זה עובד</summary><ol><li><span>☀️</span><div><b>כל בוקר</b>בדיקה קצרה של חצי דקה: איך ישנתם ואיך קמתם.</div></li><li><span>🎯</span><div><b>תרגול אחד ביום</b>פותחים את "היום", קוראים את ההסבר ולוחצים "מתחילים". רוב הימים פחות מעשר דקות.</div></li><li><span>⭐</span><div><b>מתקדמים במסלול</b>כל יום שמסיימים פותח את הבא. אוספים נקודות, רצף ימים ותגים.</div></li></ol><p class="soft">פספסתם יום? לא נורא. ממשיכים מאיפה שעצרתם, בלי עונש.</p></details><div id="weeks"></div></div></section>
 
 <style>
 .list{display:grid;gap:10px;margin:12px 0 34px}
@@ -116,11 +116,12 @@ button.link{background:none;color:var(--teal);padding:0;min-height:44px;text-dec
 .chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;height:150px;max-width:560px;margin-top:14px}.chart div{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:4px;text-align:center;font-size:13px;color:var(--soft)}.chart i{display:block;background:var(--teal);border-radius:5px 5px 2px 2px;min-height:4px}.chart i.e{background:var(--line)}
 .cmp{display:grid;gap:14px;margin-top:16px;max-width:560px}.cmp div.b{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:5px}.cmp div.b i{display:block;height:100%;background:var(--teal)}.cmp div.b.s i{background:var(--soft)}
 </style>
-<section id="v-me" hidden><div class="wrap sec"><div class="ttl"><h1>הדרך שלי</h1><img class="mk" src="img/logo.png" alt=""></div><div class="big"><b id="cnt">0</b><span>ימי תרגול מתוך 30</span></div><div class="dots" id="dots" aria-hidden="true"></div>
-<h2>הבדיקה של הבוקר</h2><p class="soft" style="margin-top:6px">חצי דקה, כל בוקר אחרי שקמים. על הלילה שעבר ועל אתמול.</p><div id="qs"></div><p class="soft" id="q-ok" style="margin-top:12px"></p>
+<section id="v-me" hidden><div class="wrap sec"><div class="ttl"><h1>הדרך שלי</h1><img class="mk" src="img/logo.png" alt=""></div><div id="board"></div><div class="big"><b id="cnt">0</b><span>ימי תרגול מתוך 30</span></div><div class="dots" id="dots" aria-hidden="true"></div>
+<h2>התגים שלי</h2><div class="badges" id="badges"></div>
+<h2 style="margin-top:34px">הבדיקה של הבוקר</h2><p class="soft" style="margin-top:6px">חצי דקה, כל בוקר אחרי שקמים. על הלילה שעבר ועל אתמול.</p><p id="me-qst" style="margin:10px 0 0;font-weight:700"></p><button class="go" id="me-q" style="margin-top:12px">לבדיקת הבוקר</button>
 <h2 style="margin-top:34px">השינה שלי, שבועיים אחרונים</h2><div class="chart" id="chart"></div>
 <h2 style="margin-top:34px">מה משפיע עליי</h2><p class="soft" id="ins-sub" style="margin-top:6px"></p><div class="cmp" id="ins"></div>
-<div id="me-hab"></div><div class="note rem" id="me-rem"><b>תזכורת יומית.</b> בוחרים שעה, ו-30 תזכורות נכנסות ליומן בטלפון. בכל אחת כתוב התרגול של אותו יום, עם קישור ישר אליו.<div class="row" style="margin-top:12px;align-items:center"><label style="display:flex;align-items:center;gap:8px;font-weight:700">שעה <input type="time" value="08:00" class="rt"></label><button class="ral">להוסיף ליומן</button></div><p class="soft rok" style="margin-top:8px;font-size:15px" hidden>נשלח ליומן. אם נפתח קובץ, לוחצים עליו ובוחרים "הוספה" או "ייבוא".</p></div><div id="me-course"></div>
+<div id="me-hab"></div><div id="me-join"><form class="join" data-join><b>רוצים לקבל ממני עוד?</b><p>תכנים, טיפים ועדכונים על סדנאות וקורסים. לא חובה.</p><input name="n" required maxlength="80" autocomplete="name" placeholder="שם" aria-label="שם"><input name="e" type="email" required maxlength="120" autocomplete="email" dir="ltr" placeholder="מייל" aria-label="מייל"><input name="p" type="tel" maxlength="30" autocomplete="tel" dir="ltr" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"><label class="jc"><input type="checkbox" name="c" required><span>אני מאשר/ת לקבל מאדם ברוטמן דיוור, תכנים והצעות במייל ובוואטסאפ. אפשר להסיר את עצמי בכל רגע.</span></label><button>להצטרף</button><p class="jok" hidden>תודה! נרשמתם 🙏</p><p class="jer" hidden>משהו לא עבד. נסו שוב מאוחר יותר.</p></form></div><div class="note rem" id="me-rem"><b>תזכורת יומית.</b> בוחרים שעה, ו-30 תזכורות נכנסות ליומן בטלפון. בכל אחת כתוב התרגול של אותו יום, עם קישור ישר אליו.<div class="row" style="margin-top:12px;align-items:center"><label style="display:flex;align-items:center;gap:8px;font-weight:700">שעה <input type="time" value="08:00" class="rt"></label><button class="ral">להוסיף ליומן</button></div><p class="soft rok" style="margin-top:8px;font-size:15px" hidden>נשלח ליומן. אם נפתח קובץ, לוחצים עליו ובוחרים "הוספה" או "ייבוא".</p></div><div id="me-course"></div>
 <div class="note"><b>פרטי לגמרי.</b> הסימונים והתשובות נשמרים רק בדפדפן הזה. אדם ואף אחד אחר לא רואים אותם. אם מוחקים את נתוני הדפדפן או מחליפים מכשיר, הם לא עוברים.</div>
 <div class="note"><b>להוסיף למסך הבית.</b> באייפון: כפתור השיתוף בספארי, ואז "הוספה למסך הבית". באנדרואיד: התפריט של כרום, ואז "הוספה למסך הבית".</div>
 <div class="who" style="margin-top:34px"><img class="av" src="img/adam.jpg" alt="אדם ברוטמן"><div><h2>יש שאלה? כתבו לי</h2><p class="soft" style="margin-top:6px">אדם ברוטמן, מאמן כושר, מטפל שיאצו ומנחה סדנאות נשימה. וואטסאפ: <span dir="ltr" style="white-space:nowrap">054-423-8899</span></p><button class="link" id="hi-again">המכתב שלי אליכם</button></div></div>
@@ -153,7 +154,38 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 .vbox{width:100%;max-width:720px;height:min(72vh,calc((100vw - 40px)*16/9));flex:1}.vbox video{width:100%;height:100%;border-radius:14px;background:#000;object-fit:contain}.vbox iframe{width:100%;height:100%;border:0;border-radius:14px;background:#000}
 .stage .w{font-size:26px}.stage .w .n{display:block;font-size:68px;line-height:1;margin-top:4px;font-variant-numeric:tabular-nums}.stage .w svg{width:56px;height:56px;display:block;margin:0 auto 4px}
 .hi{max-width:520px;margin:auto;min-height:100%;display:flex;flex-direction:column}.hip{width:100%;height:42vh;object-fit:cover;object-position:50% 62%;display:block}
-.hit{padding:0 24px 28px;position:relative;flex:1}.hil{width:84px;height:84px;border-radius:50%;background:#fff;padding:2px;margin:-44px 0 8px;display:block}.hit p{color:#d5e5ea;margin-top:10px}.hit h2{font-size:30px}.sig{font-weight:800;color:#fff!important;font-size:20px}
+.hit{padding:0 24px 28px;position:relative;flex:1}.hil{width:84px;height:84px;border-radius:50%;background:#fff;padding:2px;margin:-44px 0 8px;display:block}.hit p{color:#d5e5ea;margin-top:10px}.hit h2{font-size:30px}.join{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px;margin:16px 0;display:grid;gap:10px;text-align:right}.join b{font-size:18px}.join p{margin:0;color:var(--soft)!important;font-size:15px}.join input:not([type=checkbox]){font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:100%;box-sizing:border-box}.join input[dir=ltr]{text-align:right}.jc{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}.jc input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--fill)}.join button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:46px;background:var(--fill);color:#fff;cursor:pointer}.join .jok{color:var(--teal)!important;font-weight:700;font-size:16px}.priv{font-size:13px;opacity:.75;margin-top:14px;line-height:1.5}
+.quest{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:4px 0 26px;box-shadow:0 6px 20px rgb(22 50 79/.06)}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.qh b{font-size:19px}.qh .stat{display:flex;gap:8px}.qh .stat span{background:var(--mint);border-radius:999px;padding:3px 10px;font-weight:800;font-size:15px}
+.qlv{margin:10px 0 4px;font-size:14px;color:var(--soft)}.qbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.qbar i{display:block;height:100%;background:var(--fill);border-radius:4px;transition:width .6s}
+.ql{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.ql li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;border-radius:16px;padding:10px 12px;background:var(--bg)}
+.ql li .qi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--card);border:2px solid var(--line)}
+.ql li.ok .qi{background:var(--fill);border-color:var(--fill);color:#fff;font-size:20px}.ql li.now{box-shadow:inset 0 0 0 2px var(--hot)}
+.ql li b{display:block;font-size:16px;line-height:1.3}.ql li small{color:var(--soft);font-size:14px}.ql li button{min-height:44px;padding:0 14px;font-size:15px}
+.ql li.ok button{display:none}.qdone{margin-top:12px;padding:12px;border-radius:14px;background:var(--mint);font-weight:700;text-align:center}
+.how{background:var(--card);border-radius:20px;padding:16px;margin:14px 0 6px}.how h2{font-size:20px}.how ol{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px}.how li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--soft)}.how li span{font-size:24px;line-height:1.2}.how li b{display:block;color:var(--ink);font-size:16.5px}
+.stg{margin-top:30px;display:flex;gap:12px;align-items:center}.stg img{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none}.stg h2{margin:0;font-size:21px}.stg p{margin:2px 0 0;font-size:15px}.how summary{font-weight:800;font-size:19px;cursor:pointer}
+.path{position:relative;margin:8px 0}.path svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nd{position:absolute;transform:translate(-50%,-32px);display:grid;justify-items:center;gap:4px;width:130px;background:none;padding:0;min-height:0;color:var(--ink);font-weight:500;font-size:13.5px;line-height:1.25;text-align:center}
+.nd i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:22px;background:var(--card);border:3px solid var(--line);color:var(--soft);position:relative}
+.nd.on i{background:var(--fill);border-color:var(--fill);color:#fff}.nd.on i svg{width:28px;height:28px}
+.nd.now i{background:var(--hot);border-color:var(--hot);color:#fff;animation:pulse 1.8s infinite}.nd.now::before{content:"אתם כאן";position:absolute;top:-30px;background:var(--deep);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px}
+.nd.lock i{opacity:.55}.nd.lock span{opacity:.55}.nd span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgb(244 121 91/.5)}70%{box-shadow:0 0 0 14px rgb(244 121 91/0)}100%{box-shadow:0 0 0 0 rgb(244 121 91/0)}}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 4px}.board div{background:var(--card);border-radius:16px;padding:12px;text-align:center}.board b{display:block;font-size:28px;line-height:1.2}.board span{font-size:13.5px;color:var(--soft)}
+.lvl{background:var(--deep);color:#fff;border-radius:18px;padding:14px 16px;margin-top:14px}.lvl b{font-size:18px}.lvl .qbar{background:rgb(255 255 255/.2);margin-top:8px}.lvl .qbar i{background:#a9d6d2}.lvl small{display:block;margin-top:6px;color:#cfe3e6}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}.bd{background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;font-size:13.5px;line-height:1.3}.bd span{display:block;font-size:32px;margin-bottom:4px}.bd.no{opacity:.4;filter:grayscale(1)}
+dialog.lite{background:var(--bg);color:var(--ink)}#mq .ttl{display:flex;justify-content:space-between;align-items:center}#mq-ok{margin-top:18px}
+#yay{background:radial-gradient(circle at 50% 30%,#2d6c68,#16324f 70%)}.yay{max-width:460px;margin:auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 24px;position:relative;overflow:hidden}
+.yb{font-size:84px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}#yay h2{font-size:30px;margin:8px 0}#yay p{color:#d5e5ea;margin:4px 0}.yn{margin:18px 0!important;font-size:15.5px}
+.ybd{display:inline-flex;gap:8px;align-items:center;background:rgb(255 255 255/.14);border-radius:999px;padding:6px 14px;margin:6px 4px;font-weight:700}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.conf{position:absolute;inset:0;pointer-events:none}.conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}.nd.now i,.yb{animation:none}}
+#toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--deep);color:#fff;border-radius:14px;padding:10px 16px;font-weight:700;z-index:30;box-shadow:0 8px 24px rgb(0 0 0/.25);max-width:90vw;text-align:center}
+.sig{font-weight:800;color:#fff!important;font-size:20px}
 #hi-go{background:var(--hot);color:#16202b;width:100%;margin-top:18px;min-height:56px;font-size:19px}
 #p-main{background:var(--hot);color:#16202b;min-width:200px;min-height:56px;font-size:19px}
 </style>
@@ -166,7 +198,10 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 <dialog id="hi" aria-labelledby="hi-t"><div class="hi"><img class="hip" src="img/hello.jpg" alt="אדם ברוטמן מחייך"><div class="hit"><img class="hil" src="img/logo.png" alt="הלוגו של אדם ברוטמן"><h2 id="hi-t">היי, אני אדם.</h2>
 <p>שמח שאתם כאן. בסדנה טעמנו יחד כמה כלים פשוטים: נשימה, תנועה ורגע של שקט. עכשיו מגיע החלק החשוב באמת, להפוך אותם להרגל.</p>
 <p>ב-30 הימים הקרובים אני איתכם. תרגול קצר אחד ביום, רוב הימים פחות מעשר דקות. לא צריך להיות מושלמים. פספסתם יום? ממשיכים מאיפה שעצרתם.</p>
-<p>יש שאלה? כתבו לי בוואטסאפ.</p><p class="sig">אדם</p><button class="go" id="hi-go">מתחילים</button></div></div></dialog>
+<p><b>ככה זה עובד:</b> ☀️ כל בוקר בדיקה של חצי דקה. 🎯 תרגול אחד ביום, במסך "היום". ⭐ כל יום שמסיימים פותח את הבא, ואוספים נקודות, רצף ותגים.</p><p>יש שאלה? כתבו לי בוואטסאפ.</p><p class="sig">אדם</p><form class="join" data-join><b>רוצים לקבל ממני עוד?</b><p>תכנים, טיפים ועדכונים על סדנאות וקורסים. לא חובה.</p><input name="n" required maxlength="80" autocomplete="name" placeholder="שם" aria-label="שם"><input name="e" type="email" required maxlength="120" autocomplete="email" dir="ltr" placeholder="מייל" aria-label="מייל"><input name="p" type="tel" maxlength="30" autocomplete="tel" dir="ltr" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"><label class="jc"><input type="checkbox" name="c" required><span>אני מאשר/ת לקבל מאדם ברוטמן דיוור, תכנים והצעות במייל ובוואטסאפ. אפשר להסיר את עצמי בכל רגע.</span></label><button>להצטרף</button><p class="jok" hidden>תודה! נרשמתם 🙏</p><p class="jer" hidden>משהו לא עבד. נסו שוב מאוחר יותר.</p></form><button class="go" id="hi-go">מתחילים</button><p class="priv">האפליקציה סופרת באופן אנונימי כמה אנשים מתרגלים בכל יום, בלי שם ובלי פרטים. התשובות שלכם לשאלון הבוקר נשארות רק אצלכם בטלפון.</p></div></div></dialog>
+<dialog id="mq" class="lite" aria-labelledby="mq-t"><div class="wrap sec"><div class="ttl"><h1 id="mq-t">☀️ בדיקת בוקר</h1><button class="ghost" id="mq-x">סגירה</button></div><p class="soft" style="margin-top:6px">חצי דקה. על הלילה שעבר ועל אתמול. נשאר רק אצלכם.</p><div id="qs"></div><p class="soft" id="q-ok" style="margin-top:12px"></p><button class="go" id="mq-ok">סיימתי</button></div></dialog>
+<dialog id="yay" aria-labelledby="yay-t"><div class="yay"><div class="conf" aria-hidden="true"></div><div class="yb" id="yay-e">🎉</div><h2 id="yay-t"></h2><p id="yay-p"></p><div id="yay-b"></div><p id="yay-n" class="yn"></p><button class="go" id="yay-x">יופי, נתראה מחר</button><button class="link" id="yay-map" style="color:#b9dcd9">לראות את המסלול</button></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
 <dialog id="vd" aria-labelledby="v-title"><div class="pl"><header><button id="v-x">סגירה</button><h2 id="v-title" style="font-size:19px"></h2><img class="plogo" src="img/logo.png" alt=""></header><div class="vbox" id="vbox"></div><a id="v-out" target="_blank" rel="noopener" style="color:#b9dcd9"></a></div></dialog>
 <dialog id="pl" aria-labelledby="p-title"><div class="pl">
 <header><button id="p-x">סגירה</button><div style="display:flex;align-items:center;gap:8px"><img class="plogo" src="img/logo.png" alt=""><h2 id="p-title" style="font-size:19px"></h2></div><button id="p-snd" aria-pressed="true">צליל פועל</button></header>
@@ -318,9 +353,11 @@ function draw(){
  const vv=d[2].vid;$('t-vid').hidden=!vv;if(vv){$('t-vt').textContent=vv[1];$('t-vid').onclick=()=>openV(vv[0],vv[1])}
  $('t-demo').hidden=!d[2].demo;$('t-demo').onclick=()=>openV(d[2].demo,d[0]);
  $('t-back').hidden=i===c;$('t-back').onclick=()=>{shown=null;draw();scrollTo(0,0)};
- $('weeks').innerHTML=W.map((w,k)=>`<div class="wk"><h2>${k<4?`שבוע ${k+1}: `:''}${w[0]}</h2><img class="wkph" src="img/${PH[k][0]}.jpg" style="object-position:${PH[k][2]}" alt="${PH[k][3]}" loading="lazy"><p class="soft">${w[1]}</p><div class="days">${D.map((d,i)=>wk(i)!==k?'':`<button class="day ${st.done[i]?'on':''} ${i===c?'now':''}" data-d="${i}"><b>${i+1}${st.done[i]?tick:''}</b>${d[0]}</button>`).join('')}</div></div>`).join('');
+ quest(i,c);board();$('how').open=nDone()<3;
+ $('weeks').innerHTML=STG.map((g,k)=>{const n=g[1]-g[0],H=110,X=[50,74,82,62,34,18,30];const pts2=[...Array(n)].map((_,j)=>[X[j%7],50+j*H]);
+  return`<div class="stg"><img src="img/${PH[k][0]}.jpg" style="object-position:${PH[k][2]}" alt="" loading="lazy"><div><h2>${g[3]} ${g[2]}${stDone(k)?' ✓':''}</h2><p class="soft">${k<4?`שבוע ${k+1}. `:''}${W[k][0]}</p></div></div><div class="path" style="height:${n*H}px"><svg class="ln" viewBox="0 0 100 ${n*H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts2.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${pts2.map((p,j)=>{const i=g[0]+j,dn=!!st.done[i],lk=!dn&&i>c+(st.done[c]?1:0);return`<button class="nd ${dn?'on':''} ${i===c?'now':''} ${lk?'lock':''}" ${lk?`data-lock="${i}"`:`data-d="${i}"`} style="left:${p[0]}%;top:${p[1]}px" aria-label="יום ${i+1}: ${D[i][0]}${dn?', בוצע':lk?', נעול':''}"><i>${dn?tick:i+1}</i><span>${D[i][0]}</span></button>`}).join('')}</div>`}).join('');
  const cnt=Object.keys(st.done).length;$('cnt').textContent=cnt;$('dots').innerHTML=D.map((_,i)=>`<i class="${st.done[i]?'on':''}"></i>`).join('');
- const L0=st.log[today()]||{};$('t-check').hidden=L0.sleep!=null;
+ const L0=st.log[today()]||{};
  const sc=(k,v,lab)=>`<button data-q="${k}" data-n="${v}" aria-pressed="${L0[k]===v}">${lab}</button>`;
  $('qs').innerHTML=Q.map(q=>`<fieldset class="q"><legend>${q[1]}</legend><div class="sc">${[1,2,3,4,5].map(n=>sc(q[0],n,n)).join('')}</div><div class="ends"><span>${q[2]}</span><span>${q[3]}</span></div></fieldset>`).join('')+YN.map(q=>`<fieldset class="q"><legend>${q[1]}</legend><div class="sc yn">${sc(q[0],1,'כן')}${sc(q[0],0,'לא')}</div></fieldset>`).join('');
  const filled=[...Q,...YN].filter(q=>L0[q[0]]!=null).length;$('q-ok').textContent=filled===7?'נשמר. נתראה מחר בבוקר.':filled?`ענית על ${filled} מתוך 7.`:'';
@@ -338,7 +375,44 @@ function habs(i){const H=st.habits||[['',''],['','']];
  $('t-hab').innerHTML=i===28?`<div class="hab"><h3>שני ההרגלים שלי</h3>${[0,1].map(k=>`<div class="pair"><label>אחרי ש...<input data-h="${k},0" value="${esc(H[k]?.[0]||'')}" placeholder="${k?'אני מצחצח שיניים בערב':'אני מוזג קפה בבוקר'}"></label><label>אני...<input data-h="${k},1" value="${esc(H[k]?.[1]||'')}" placeholder="${k?'משאיר את הטלפון בסלון':'נושם 3 דקות'}"></label></div>`).join('')}<p class="soft" style="font-size:15px">נשמר אוטומטית, רק אצלכם.</p></div>`:i===29&&habL()?`<h3 style="margin-top:20px">שני ההרגלים שלכם</h3><div class="hl">${habL()}</div>`:'';
  const m=habL();$('me-hab').innerHTML=m?`<h2 style="margin-top:34px">ההרגלים שבחרתי</h2><div class="hl">${m}</div>`:''}
 document.addEventListener('input',e=>{const h=e.target.dataset.h;if(!h)return;const[k,j]=h.split(',').map(Number);st.habits=st.habits||[['',''],['','']];st.habits[k][j]=e.target.value.trim();save();const m=habL();$('me-hab').innerHTML=m?`<h2 style="margin-top:34px">ההרגלים שבחרתי</h2><div class="hl">${m}</div>`:''});
-function mark(i,on){if(on){shown=i;st.done[i]=today()}else delete st.done[i];save();draw()}
+const iso=t=>t.toLocaleDateString('en-CA');
+const checks=()=>Object.keys(st.log).filter(k=>st.log[k].sleep!=null).length;
+const nDone=()=>Object.keys(st.done).length;
+function runs(){const s=new Set(Object.values(st.done));let best=0,run=0,prev=null;[...s].sort().forEach(d=>{const t=new Date(d+'T12:00');if(prev&&(t-prev)/864e5<1.5)run++;else run=1;best=Math.max(best,run);prev=t});const t=new Date();if(!s.has(iso(t)))t.setDate(t.getDate()-1);let now=0;while(s.has(iso(t))){now++;t.setDate(t.getDate()-1)}return[now,best]}
+const STG=[[0,7,'שלב הנשימה','🫁'],[7,14,'שלב השינה','😴'],[14,21,'שלב התנועה','🤸'],[21,28,'שלב המיקוד','🎯'],[28,30,'שלב הסיום','🏁']];
+const stDone=k=>{for(let i=STG[k][0];i<STG[k][1];i++)if(!st.done[i])return false;return true};
+const pts=()=>nDone()*20+checks()*10+STG.filter((_,k)=>stDone(k)).length*50;
+const BADGES=[['first','🌱','צעד ראשון',()=>nDone()>=1],['s3','🔥','3 ימים ברצף',()=>runs()[1]>=3],['m7','☀️','7 בדיקות בוקר',()=>checks()>=7],['w0','🫁','שלב הנשימה',()=>stDone(0)],['s7','⚡','שבוע ברצף',()=>runs()[1]>=7],['w1','😴','שלב השינה',()=>stDone(1)],['half','⛰️','חצי הדרך',()=>nDone()>=15],['w2','🤸','שלב התנועה',()=>stDone(2)],['m21','🌅','21 בדיקות בוקר',()=>checks()>=21],['w3','🎯','שלב המיקוד',()=>stDone(3)],['fin','🏆','30 יום!',()=>!!st.done[29]]];
+const earned=()=>BADGES.filter(b=>b[3]()).map(b=>b[0]);if(!st.bd){st.bd=earned();save()}
+function newBadges(){const e=earned();if(!st.bd){st.bd=e;save();return[]}const n=e.filter(x=>!st.bd.includes(x));if(n.length){st.bd=[...st.bd,...n];save()}return BADGES.filter(b=>n.includes(b[0]))}
+let toT=0;function toast(t){const o=$('toast');o.textContent=t;o.hidden=false;clearTimeout(toT);toT=setTimeout(()=>o.hidden=true,3200)}
+const when=i=>i>=7&&i<14?'בערב, לפני השינה':'מתי שנוח היום';
+function confetti(){const c=document.querySelector('#yay .conf');const C=['#f4795b','#a9d6d2','#fff','#ffd166','#8fc3bf'];c.innerHTML=[...Array(60)].map((_,k)=>`<i style="left:${Math.random()*100}%;background:${C[k%5]};animation-delay:${Math.random()*.8}s;animation-duration:${2+Math.random()*1.6}s"></i>`).join('')}
+function yay(i){const nb=newBadges(),[sk]=runs(),last=i===29;
+ $('yay-e').textContent=last?'🏆':nb[0]?.[1]||'🎉';$('yay-t').textContent=last?'סיימתם 30 יום!':`יום ${i+1} הושלם!`;
+ $('yay-p').textContent=`+20 ⭐  ·  ${pts()} נקודות${sk>1?`  ·  🔥 ${sk} ימים ברצף`:''}`;
+ $('yay-b').innerHTML=nb.map(b=>`<span class="ybd">${b[1]} תג חדש: ${b[2]}</span>`).join('');
+ $('yay-n').textContent=last?'עשיתם דרך ארוכה. ההרגלים שבחרתם הם שלכם עכשיו.':i<29?`מחר, יום ${i+2}: ${D[i+1][0]}`:'';
+ $('yay-x').textContent=last?'תודה, אדם 🙏':'יופי, נתראה מחר';
+ try{$('yay').showModal()}catch(e){}confetti()}
+$('yay-x').onclick=()=>$('yay').close();$('yay-map').onclick=()=>{$('yay').close();location.hash='plan'};
+function mark(i,on){const was=!!st.done[i];if(on){shown=i;st.done[i]=today();ev('done',i+1)}else delete st.done[i];save();draw();if(on&&!was)setTimeout(()=>yay(i),250)}
+function quest(i,c){const q=$('t-quest');if(i!==c){q.hidden=true;return}q.hidden=false;
+ const L0=st.log[today()]||{},m=L0.sleep!=null,f=!!st.done[i],[sk]=runs(),k=wk(i),g=STG[Math.min(4,k)],inS=Object.keys(st.done).filter(x=>x>=g[0]&&x<g[1]).length;
+ q.innerHTML=`<div class="qh"><b>המשימות של היום</b><div class="stat"><span title="ימים ברצף">🔥 ${sk}</span><span title="נקודות">⭐ ${pts()}</span></div></div>
+ <p class="qlv">${g[3]} ${g[2]} · ${inS} מתוך ${g[1]-g[0]} ימים</p><div class="qbar"><i style="width:${inS/(g[1]-g[0])*100}%"></i></div>
+ <ol class="ql"><li class="${m?'ok':'now'}"><span class="qi">${m?'✓':'☀️'}</span><div><b>בוקר: בדיקה קצרה</b><small>${m?'נעשה, +10 ⭐':'חצי דקה · +10 ⭐'}</small></div><button id="q-m">לבדיקה</button></li>
+ <li class="${f?'ok':m?'now':''}"><span class="qi">${f?'✓':'🎯'}</span><div><b>${esc(D[i][0])}</b><small>${f?'נעשה, +20 ⭐':when(i)+' · +20 ⭐'}</small></div><button id="q-p">לתרגול ↓</button></li></ol>
+ ${f&&m?`<div class="qdone">🎉 כל המשימות של היום הושלמו! ${i<29?`מחר: ${esc(D[i+1][0])}`:''}</div>`:f?'':''}`;
+ $('q-m').onclick=openMQ;$('q-p').onclick=()=>$('t-how').scrollIntoView({behavior:'smooth'})}
+function openMQ(){draw();try{$('mq').showModal()}catch(e){}}
+$('mq-x').onclick=$('mq-ok').onclick=()=>$('mq').close();
+$('mq').addEventListener('close',()=>{const L0=st.log[today()]||{};if(L0.sleep!=null&&!st.mqd?.includes?.(today())){st.mqd=today();save();const nb=newBadges();toast(nb[0]?`${nb[0][1]} תג חדש: ${nb[0][2]}!`:'☀️ בוקר טוב! +10 ⭐')}});
+$('me-q').onclick=openMQ;
+function board(){const[sk,best]=runs(),n=nDone(),k=Math.min(4,wk(cur())),g=STG[k],inS=Object.keys(st.done).filter(x=>x>=g[0]&&x<g[1]).length;
+ $('board').innerHTML=`<div class="lvl"><b>${g[3]} ${g[2]}</b> · שלב ${k+1} מתוך 5<div class="qbar"><i style="width:${inS/(g[1]-g[0])*100}%"></i></div><small>${inS} מתוך ${g[1]-g[0]} ימים בשלב הזה</small></div><div class="board"><div><b>⭐ ${pts()}</b><span>נקודות</span></div><div><b>🔥 ${sk}</b><span>ימים ברצף (שיא: ${best})</span></div><div><b>🏅 ${earned().length}</b><span>תגים מתוך ${BADGES.length}</span></div></div>`;
+ const e=earned();$('badges').innerHTML=BADGES.map(b=>`<div class="bd ${e.includes(b[0])?'':'no'}"><span>${b[1]}</span>${b[2]}</div>`).join('');
+ const L0=st.log[today()]||{};$('me-qst').textContent=L0.sleep!=null?'✓ הבדיקה של היום נעשתה.':'עוד לא נעשתה היום.';$('me-q').textContent=L0.sleep!=null?'לעדכן את הבדיקה':'לבדיקת הבוקר'}
 const item=(p,n,d,b)=>`<div class="it">${p}<div><h3>${n}</h3><p>${d}</p></div>${b}</div>`,yt=(u,n,l='צפייה')=>`<button class="ghost" data-vid="${u}" data-vt="${n}">${l}</button>`;
 $('l-b').innerHTML=Object.entries(B).map(([k,b])=>item(orb,b.n,b.d,`<div class="bt"><button data-b="${k}">תרגול</button>${b.v?yt(b.v,b.n,'סרטון'):''}</div>`)).join('');
 const len=o=>Math.round(o.s.reduce((t,x)=>t+L(x),0)/60)+' דקות. ';
@@ -395,12 +469,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(a.voice){voiceOn=!voiceOn;if(!voiceOn)quiet();vopt()}
  else if(a.g)openS('g',a.g);
  else if(a.d!=null){shown=+a.d;draw();location.hash='today';show('today')}
+ else if(a.lock!=null){let f=0;while(st.done[f])f++;toast(`🔒 יום ${+a.lock+1} ייפתח בהמשך. עכשיו: יום ${f+1}`)}
  else if(a.b)openB(a.b,B[a.b].m[1]);
  else if(a.min&&P){hush();openB(P.id,+a.min,P.pace)}
  else if(a.pace&&P){hush();openB(P.id,P.min,+a.pace)}
  else if(a.vid){if(P?.run)play();openV(a.vid,a.vt)}
  else if(a.q){const s=`[data-q="${a.q}"][data-n="${a.n}"]`;(st.log[today()]??={})[a.q]=+a.n;save();draw();document.querySelector(s)?.focus()}});
-let arm=0;$('reset').onclick=e=>{const b=e.currentTarget;if(!arm){arm=setTimeout(()=>{arm=0;b.textContent='איפוס ההתקדמות'},5000);b.textContent='למחוק הכול? לחצו שוב';return}clearTimeout(arm);arm=0;st={done:{},log:{},key:st.key,hi:1};shown=null;save();draw();b.textContent='איפוס ההתקדמות'};
+let arm=0;$('reset').onclick=e=>{const b=e.currentTarget;if(!arm){arm=setTimeout(()=>{arm=0;b.textContent='איפוס ההתקדמות'},5000);b.textContent='למחוק הכול? לחצו שוב';return}clearTimeout(arm);arm=0;st={done:{},log:{},key:st.key,hi:1,dev:st.dev,joined:st.joined};shown=null;save();draw();b.textContent='איפוס ההתקדמות'};
 const hiOpen=()=>{try{$('hi').showModal()}catch(e){}};$('hi-go').onclick=()=>$('hi').close();$('hi').addEventListener('close',()=>{st.hi=1;save()});$('hi-again').onclick=hiOpen;
 // access codes: sha256 of the code (upper case, no spaces or dashes) -> last valid day ('' = no end)
 const CODES={
@@ -409,7 +484,16 @@ const CODES={
 };
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const live=k=>k in CODES&&(!CODES[k]||today()<=CODES[k]);
-function gate(){const k=st.key,ok=k&&live(k),out=k&&k in CODES&&!ok;$('lock').hidden=!!ok;$('lk-in').hidden=out;$('lk-out').hidden=!out;if(ok&&!st.hi)hiOpen();else if(!ok)setTimeout(()=>!out&&$('lk-c').focus(),50)}
+const SB='https://nbwhezfbwnlwjrpqfpmt.supabase.co',SBK='';
+const uid=()=>{try{return crypto.randomUUID()}catch(e){const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return`${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`}};
+const send=(t,b)=>!SBK?Promise.reject(0):fetch(SB+'/rest/v1/'+t,{method:'POST',keepalive:true,headers:{apikey:SBK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(b)}).then(r=>{if(!r.ok&&r.status!==409)throw r.status});
+function ev(kind,day){if(!st.key||!SBK)return;if(!st.dev)st.dev=uid();if(st.evd!==today()){st.evd=today();st.ev={}}const k=kind+day;if(st.ev[k])return;st.ev[k]=1;save();send('events',{grp:st.key.slice(0,10),dev:st.dev,day,kind}).catch(()=>{delete st.ev[k];save()})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.key&&live(st.key))ev('open',cur()+1)});
+const joined=()=>{const h=!SBK||!!st.joined;$('me-join').hidden=h;document.querySelectorAll('#hi [data-join]').forEach(f=>f.hidden=h)};
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-join]');if(!f)return;e.preventDefault();const v=n=>f.elements[n].value.trim(),btn=f.querySelector('button');btn.disabled=true;f.querySelector('.jer').hidden=true;
+ send('contacts',{grp:(st.key||'').slice(0,10),name:v('n'),email:v('e'),phone:v('p')||null,consent:true,consent_text:f.querySelector('.jc span').textContent}).then(()=>{st.joined=today();save();f.querySelectorAll('input,button,.jc').forEach(x=>x.hidden=true);f.querySelector('.jok').hidden=false;setTimeout(joined,4000)}).catch(()=>{btn.disabled=false;f.querySelector('.jer').hidden=false})});
+joined();
+function gate(){const k=st.key,ok=k&&live(k),out=k&&k in CODES&&!ok;$('lock').hidden=!!ok;$('lk-in').hidden=out;$('lk-out').hidden=!out;if(ok){ev('open',cur()+1);if(!st.hi)hiOpen()}else if(!ok)setTimeout(()=>!out&&$('lk-c').focus(),50)}
 $('lk-f').onsubmit=async e=>{e.preventDefault();const v=$('lk-c').value.toUpperCase().replace(/[\s\-_]/g,'');if(!v)return;let k='';try{k=await sha(v)}catch(x){}
  if(!(k in CODES)){$('lk-e').textContent='הקוד לא נכון. בודקים שוב, או כותבים לאדם.';return}
  if(!live(k)){$('lk-e').textContent='תקופת הגישה של הקוד הזה הסתיימה.';return}
@@ -417,7 +501,7 @@ $('lk-f').onsubmit=async e=>{e.preventDefault();const v=$('lk-c').value.toUpperC
 $('lk-new').onclick=()=>{delete st.key;save();$('lk-c').value='';gate()};
 gate();
 const VW=['today','plan','practice','me'];let goTo=null;
-function show(v){const dm=/^day-(\d+)$/.exec(v);if(dm){const n=Math.min(30,Math.max(1,+dm[1]));shown=n-1;draw();v='today'}if(!VW.includes(v))v='today';VW.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const g=goTo&&$(goTo);goTo=null;g?g.scrollIntoView():scrollTo(0,0)}
+function show(v){const dm=/^day-(\d+)$/.exec(v);if(dm){const n=Math.min(30,Math.max(1,+dm[1]));shown=n-1;draw();v='today'}if(!VW.includes(v))v='today';VW.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const g=goTo&&$(goTo);goTo=null;g?g.scrollIntoView():v==='plan'&&!$('how').open?setTimeout(()=>document.querySelector('.nd.now')?.scrollIntoView({block:'center'}),30):scrollTo(0,0)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 const APP=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent|localhost/.test(location.hostname)?location.origin+location.pathname:'https://k2jnhgs5mm-sketch.github.io/adam-30/';
 function ics(hm){const[hh,mm]=hm.split(':').map(Number),p=n=>String(n).padStart(2,'0'),e=t=>String(t).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
