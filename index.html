@@ -505,7 +505,7 @@ let arm=0;$('reset').onclick=e=>{const b=e.currentTarget;if(!arm){arm=setTimeout
 let tI=0;const TN=5;function tour(n){tI=Math.max(0,Math.min(TN-1,n));document.querySelectorAll('#hi .ts').forEach((x,k)=>x.classList.toggle('on',k===tI));document.querySelectorAll('#hi-dots i').forEach((x,k)=>x.classList.toggle('on',k===tI));$('hi-next').hidden=tI===TN-1;$('hi-skip').hidden=tI===TN-1;$('hi').querySelector('.hi').scrollTop=0;$('hi').scrollTop=0}
 const hiOpen=()=>{tour(0);try{$('hi').showModal()}catch(e){}};$('hi-go').onclick=$('hi-skip').onclick=()=>$('hi').close();$('hi-next').onclick=()=>tour(tI+1);
 {let x0=null;const h=$('hi');h.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});h.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)tour(tI+(dx>0?1:-1))},{passive:true})}
-const INTRO_VID='';if(INTRO_VID){$('hi-vid').hidden=false;$('hi-vid').onclick=()=>openV(INTRO_VID,'איך זה עובד')}
+const INTRO_VID='vid/how.mp4';if(INTRO_VID){$('hi-vid').hidden=false;$('hi-vid').onclick=()=>openV(INTRO_VID,'איך זה עובד')}
 $('hi').addEventListener('close',()=>{st.hi=1;save()});$('hi-again').onclick=hiOpen;
 // access codes: sha256 of the code (upper case, no spaces or dashes) -> last valid day ('' = no end)
 const CODES={
