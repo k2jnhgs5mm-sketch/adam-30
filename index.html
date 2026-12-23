@@ -124,7 +124,7 @@ button.link{background:none;color:var(--teal);padding:0;min-height:44px;text-dec
 <div id="me-hab"></div><div id="me-join"><form class="join" data-join><b>רוצים לקבל ממני עוד?</b><p>תכנים, טיפים ועדכונים על סדנאות וקורסים. לא חובה.</p><input name="n" required maxlength="80" autocomplete="name" placeholder="שם" aria-label="שם"><input name="e" type="email" required maxlength="120" autocomplete="email" dir="ltr" placeholder="מייל" aria-label="מייל"><input name="p" type="tel" maxlength="30" autocomplete="tel" dir="ltr" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"><label class="jc"><input type="checkbox" name="c" required><span>אני מאשר/ת לקבל מאדם ברוטמן דיוור, תכנים והצעות במייל ובוואטסאפ. אפשר להסיר את עצמי בכל רגע.</span></label><button>להצטרף</button><p class="jok" hidden>תודה! נרשמתם 🙏</p><p class="jer" hidden>משהו לא עבד. נסו שוב מאוחר יותר.</p></form></div><div class="note rem" id="me-rem"><b>תזכורת יומית.</b> בוחרים שעה, ו-30 תזכורות נכנסות ליומן בטלפון. בכל אחת כתוב התרגול של אותו יום, עם קישור ישר אליו.<div class="row" style="margin-top:12px;align-items:center"><label style="display:flex;align-items:center;gap:8px;font-weight:700">שעה <input type="time" value="08:00" class="rt"></label><button class="ral">להוסיף ליומן</button></div><p class="soft rok" style="margin-top:8px;font-size:15px" hidden>נשלח ליומן. אם נפתח קובץ, לוחצים עליו ובוחרים "הוספה" או "ייבוא".</p></div><div id="me-course"></div>
 <div class="note"><b>פרטי לגמרי.</b> הסימונים והתשובות נשמרים רק בדפדפן הזה. אדם ואף אחד אחר לא רואים אותם. אם מוחקים את נתוני הדפדפן או מחליפים מכשיר, הם לא עוברים.</div>
 <div class="note"><b>להוסיף למסך הבית.</b> באייפון: כפתור השיתוף בספארי, ואז "הוספה למסך הבית". באנדרואיד: התפריט של כרום, ואז "הוספה למסך הבית".</div>
-<div class="who" style="margin-top:34px"><img class="av" src="img/adam.jpg" alt="אדם ברוטמן"><div><h2>יש שאלה? כתבו לי</h2><p class="soft" style="margin-top:6px">אדם ברוטמן, מאמן כושר, מטפל שיאצו ומנחה סדנאות נשימה. וואטסאפ: <span dir="ltr" style="white-space:nowrap">054-423-8899</span></p><button class="link" id="hi-again">המכתב שלי אליכם</button></div></div>
+<div class="who" style="margin-top:34px"><img class="av" src="img/adam.jpg" alt="אדם ברוטמן"><div><h2>יש שאלה? כתבו לי</h2><p class="soft" style="margin-top:6px">אדם ברוטמן, מאמן כושר, מטפל שיאצו ומנחה סדנאות נשימה. וואטסאפ: <span dir="ltr" style="white-space:nowrap">054-423-8899</span></p><button class="link" id="hi-again">איך זה עובד: ההסבר מההתחלה</button></div></div>
 <div class="row"><a class="btn" href="https://wa.me/972544238899" target="_blank" rel="noopener">כתבו לאדם</a><a class="btn ghost" href="https://adambrutmann.com/" target="_blank" rel="noopener">לאתר של אדם</a><button class="ghost" id="reset">איפוס ההתקדמות</button></div></div></section>
 </main>
 
@@ -186,6 +186,15 @@ dialog.lite{background:var(--bg);color:var(--ink)}#mq .ttl{display:flex;justify-
 @media (prefers-reduced-motion:reduce){.conf{display:none}.nd.now i,.yb{animation:none}}
 #toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--deep);color:#fff;border-radius:14px;padding:10px 16px;font-weight:700;z-index:30;box-shadow:0 8px 24px rgb(0 0 0/.25);max-width:90vw;text-align:center}
 .sig{font-weight:800;color:#fff!important;font-size:20px}
+.ts{display:none;flex:1;flex-direction:column;animation:tin .35s ease}.ts.on{display:flex}@keyframes tin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.hi{position:relative}.tskip{position:absolute;top:12px;left:12px;z-index:2;background:rgb(0 0 0/.35);color:#fff;min-height:40px;padding:0 14px;border-radius:999px;font-size:15px}
+.tt{padding-top:58px}.tn{color:#a9d6d2;font-weight:800;font-size:14px}.tt h2{font-size:26px;margin:4px 0 12px;color:#fff}
+.tim{width:100%;max-height:34vh;object-fit:contain;object-position:top;border-radius:16px;background:#f6f2ec;display:block;margin-bottom:6px}
+.tl{list-style:none;padding:0;margin:12px 0 4px;display:grid;gap:6px;color:#d5e5ea}.tl b{color:#fff}.hit p b{color:#fff}
+.tnav{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--deep) 30%)}
+.tdots{display:flex;gap:7px}.tdots i{width:9px;height:9px;border-radius:50%;background:rgb(255 255 255/.3);transition:.3s}.tdots i.on{background:#fff;width:24px;border-radius:5px}
+#hi-next{background:var(--hot);color:#16202b;min-height:50px;padding:0 28px;font-size:18px;font-weight:800}
+#hi .vcard{margin:16px 0 4px}
 #hi-go{background:var(--hot);color:#16202b;width:100%;margin-top:18px;min-height:56px;font-size:19px}
 #p-main{background:var(--hot);color:#16202b;min-width:200px;min-height:56px;font-size:19px}
 </style>
@@ -195,10 +204,27 @@ dialog.lite{background:var(--bg);color:var(--ink)}#mq .ttl{display:flex;justify-
 <a href="#practice"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a2.5 2.5 0 1 1-2.500 2.500"/></svg>תרגולים</a>
 <a href="#me"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 2 5-6"/></svg>הדרך שלי</a>
 </div></nav>
-<dialog id="hi" aria-labelledby="hi-t"><div class="hi"><img class="hip" src="img/hello.jpg" alt="אדם ברוטמן מחייך"><div class="hit"><img class="hil" src="img/logo.png" alt="הלוגו של אדם ברוטמן"><h2 id="hi-t">היי, אני אדם.</h2>
+<dialog id="hi" aria-labelledby="hi-t"><div class="hi">
+<button class="tskip" id="hi-skip">דילוג</button>
+<section class="ts on" data-s="0"><img class="hip" src="img/hello.jpg" alt="אדם ברוטמן מחייך"><div class="hit"><img class="hil" src="img/logo.png" alt="הלוגו של אדם ברוטמן"><h2 id="hi-t">היי, אני אדם.</h2>
 <p>שמח שאתם כאן. בסדנה טעמנו יחד כמה כלים פשוטים: נשימה, תנועה ורגע של שקט. עכשיו מגיע החלק החשוב באמת, להפוך אותם להרגל.</p>
-<p>ב-30 הימים הקרובים אני איתכם. תרגול קצר אחד ביום, רוב הימים פחות מעשר דקות. לא צריך להיות מושלמים. פספסתם יום? ממשיכים מאיפה שעצרתם.</p>
-<p><b>ככה זה עובד:</b> ☀️ כל בוקר בדיקה של חצי דקה. 🎯 תרגול אחד ביום, במסך "היום". ⭐ כל יום שמסיימים פותח את הבא, ואוספים נקודות, רצף ותגים.</p><p>יש שאלה? כתבו לי בוואטסאפ.</p><p class="sig">אדם</p><form class="join" data-join><b>רוצים לקבל ממני עוד?</b><p>תכנים, טיפים ועדכונים על סדנאות וקורסים. לא חובה.</p><input name="n" required maxlength="80" autocomplete="name" placeholder="שם" aria-label="שם"><input name="e" type="email" required maxlength="120" autocomplete="email" dir="ltr" placeholder="מייל" aria-label="מייל"><input name="p" type="tel" maxlength="30" autocomplete="tel" dir="ltr" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"><label class="jc"><input type="checkbox" name="c" required><span>אני מאשר/ת לקבל מאדם ברוטמן דיוור, תכנים והצעות במייל ובוואטסאפ. אפשר להסיר את עצמי בכל רגע.</span></label><button>להצטרף</button><p class="jok" hidden>תודה! נרשמתם 🙏</p><p class="jer" hidden>משהו לא עבד. נסו שוב מאוחר יותר.</p></form><button class="go" id="hi-go">מתחילים</button><p class="priv" id="priv">האפליקציה סופרת באופן אנונימי כמה אנשים מתרגלים בכל יום, בלי שם ובלי פרטים. התשובות שלכם לשאלון הבוקר נשארות רק אצלכם בטלפון.</p></div></div></dialog>
+<p>ב-30 הימים הקרובים אני איתכם. תרגול קצר אחד ביום, רוב הימים פחות מעשר דקות. בכמה מסכים קצרים אראה לכם איך זה עובד.</p>
+<button class="vcard" id="hi-vid" hidden><span class="vp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span><b>סרטון: איך זה עובד</b><small>דקה אחת</small></span></button><p class="sig">אדם</p></div></section>
+<section class="ts" data-s="1"><div class="hit tt"><span class="tn">1 מתוך 4</span><h2>המסלול: 30 יום, 5 שלבים</h2><img class="tim" src="img/tour-map.jpg" alt="מפת המסלול באפליקציה" loading="lazy">
+<ul class="tl"><li>🫁 <b>נשימה</b> · ימים 1-7</li><li>😴 <b>שינה</b> · ימים 8-14</li><li>🤸 <b>תנועה</b> · ימים 15-21</li><li>🎯 <b>מיקוד</b> · ימים 22-28</li><li>🏁 <b>סיום</b> · ימים 29-30</li></ul>
+<p>כל יום שמסיימים פותח את הבא. את המפה רואים במסך "התוכנית".</p></div></section>
+<section class="ts" data-s="2"><div class="hit tt"><span class="tn">2 מתוך 4</span><h2>כל יום: שתי משימות</h2><img class="tim" src="img/tour-quest.jpg" alt="המשימות של היום באפליקציה" loading="lazy">
+<p>☀️ <b>בבוקר, אחרי שקמים:</b> בדיקה של חצי דקה. איך ישנתם ואיך קמתם.</p><p>🎯 <b>התרגול של היום:</b> פותחים את מסך "היום", קוראים את ההסבר ולוחצים "מתחילים". בשבוע השינה עושים אותו בערב, לפני השינה.</p></div></section>
+<section class="ts" data-s="3"><div class="hit tt"><span class="tn">3 מתוך 4</span><h2>אוספים נקודות, רצף ותגים</h2><img class="tim" src="img/tour-board.jpg" alt="הנקודות, הרצף והתגים באפליקציה" loading="lazy">
+<p>⭐ <b>נקודות:</b> 10 על בדיקת בוקר, 20 על תרגול, ובונוס על כל שלב שמסיימים.</p><p>🔥 <b>רצף:</b> כמה ימים ברצף תרגלתם. 🏅 <b>תגים:</b> 11 לאסוף לאורך הדרך.</p><p>פספסתם יום? לא נורא. ממשיכים מאיפה שעצרתם, בלי עונש.</p></div></section>
+<section class="ts" data-s="4"><div class="hit tt"><span class="tn">4 מתוך 4</span><h2>שלושה דברים שעוזרים להצליח</h2>
+<p>📱 <b>להוסיף למסך הבית.</b> באייפון: כפתור השיתוף בספארי, ואז "הוספה למסך הבית". באנדרואיד: התפריט של כרום, ואז "הוספה למסך הבית".</p>
+<p>⏰ <b>לבחור שעה קבועה.</b> במסך "היום" יש כרטיס "תזכורת יומית", ו-30 תזכורות נכנסות ליומן.</p>
+<p>🌿 <b>עדינות.</b> מכניסים אוויר מהאף ומוציאים מהפה. סחרחורת או אי-נוחות? עוצרים ונושמים רגיל.</p>
+<p>יש שאלה? כתבו לי בוואטסאפ. אני כאן.</p>
+<form class="join" data-join><b>רוצים לקבל ממני עוד?</b><p>תכנים, טיפים ועדכונים על סדנאות וקורסים. לא חובה.</p><input name="n" required maxlength="80" autocomplete="name" placeholder="שם" aria-label="שם"><input name="e" type="email" required maxlength="120" autocomplete="email" dir="ltr" placeholder="מייל" aria-label="מייל"><input name="p" type="tel" maxlength="30" autocomplete="tel" dir="ltr" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"><label class="jc"><input type="checkbox" name="c" required><span>אני מאשר/ת לקבל מאדם ברוטמן דיוור, תכנים והצעות במייל ובוואטסאפ. אפשר להסיר את עצמי בכל רגע.</span></label><button>להצטרף</button><p class="jok" hidden>תודה! נרשמתם 🙏</p><p class="jer" hidden>משהו לא עבד. נסו שוב מאוחר יותר.</p></form><button class="go" id="hi-go">מתחילים את יום 1</button><p class="priv" id="priv">האפליקציה סופרת באופן אנונימי כמה אנשים מתרגלים בכל יום, בלי שם ובלי פרטים. התשובות שלכם לשאלון הבוקר נשארות רק אצלכם בטלפון.</p></div></section>
+<div class="tnav"><div class="tdots" id="hi-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div><button id="hi-next" autofocus>הבא</button></div>
+</div></dialog>
 <dialog id="mq" class="lite" aria-labelledby="mq-t"><div class="wrap sec"><div class="ttl"><h1 id="mq-t">☀️ בדיקת בוקר</h1><button class="ghost" id="mq-x">סגירה</button></div><p class="soft" style="margin-top:6px">חצי דקה. על הלילה שעבר ועל אתמול. נשאר רק אצלכם.</p><div id="qs"></div><p class="soft" id="q-ok" style="margin-top:12px"></p><button class="go" id="mq-ok">סיימתי</button></div></dialog>
 <dialog id="yay" aria-labelledby="yay-t"><div class="yay"><div class="conf" aria-hidden="true"></div><div class="yb" id="yay-e">🎉</div><h2 id="yay-t"></h2><p id="yay-p"></p><div id="yay-b"></div><p id="yay-n" class="yn"></p><button class="go" id="yay-x">יופי, נתראה מחר</button><button class="link" id="yay-map" style="color:#b9dcd9">לראות את המסלול</button></div></dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
@@ -476,7 +502,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(a.vid){if(P?.run)play();openV(a.vid,a.vt)}
  else if(a.q){const s=`[data-q="${a.q}"][data-n="${a.n}"]`;(st.log[today()]??={})[a.q]=+a.n;save();draw();document.querySelector(s)?.focus()}});
 let arm=0;$('reset').onclick=e=>{const b=e.currentTarget;if(!arm){arm=setTimeout(()=>{arm=0;b.textContent='איפוס ההתקדמות'},5000);b.textContent='למחוק הכול? לחצו שוב';return}clearTimeout(arm);arm=0;st={done:{},log:{},key:st.key,hi:1,dev:st.dev,joined:st.joined};shown=null;save();draw();b.textContent='איפוס ההתקדמות'};
-const hiOpen=()=>{try{$('hi').showModal()}catch(e){}};$('hi-go').onclick=()=>$('hi').close();$('hi').addEventListener('close',()=>{st.hi=1;save()});$('hi-again').onclick=hiOpen;
+let tI=0;const TN=5;function tour(n){tI=Math.max(0,Math.min(TN-1,n));document.querySelectorAll('#hi .ts').forEach((x,k)=>x.classList.toggle('on',k===tI));document.querySelectorAll('#hi-dots i').forEach((x,k)=>x.classList.toggle('on',k===tI));$('hi-next').hidden=tI===TN-1;$('hi-skip').hidden=tI===TN-1;$('hi').querySelector('.hi').scrollTop=0;$('hi').scrollTop=0}
+const hiOpen=()=>{tour(0);try{$('hi').showModal()}catch(e){}};$('hi-go').onclick=$('hi-skip').onclick=()=>$('hi').close();$('hi-next').onclick=()=>tour(tI+1);
+{let x0=null;const h=$('hi');h.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});h.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)tour(tI+(dx>0?1:-1))},{passive:true})}
+const INTRO_VID='';if(INTRO_VID){$('hi-vid').hidden=false;$('hi-vid').onclick=()=>openV(INTRO_VID,'איך זה עובד')}
+$('hi').addEventListener('close',()=>{st.hi=1;save()});$('hi-again').onclick=hiOpen;
 // access codes: sha256 of the code (upper case, no spaces or dashes) -> last valid day ('' = no end)
 const CODES={
  '9aab6ebc5c6d7f52e00ab4c8d7789d2717180b3c21eada164027f17249899390':'', // Adam's own code
