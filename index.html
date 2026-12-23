@@ -49,6 +49,7 @@ button.ghost,a.ghost{background:var(--mint);color:var(--ink)}
 .lk{max-width:420px;width:100%;text-align:center;display:grid;gap:14px}.lk img{width:110px;height:110px;border-radius:50%;background:#fff;padding:2px;margin:auto}.lk p{color:#d5e5ea}
 #lk-f{display:grid;gap:10px;margin-top:6px}#lk-c{font:inherit;font-size:22px;font-weight:700;letter-spacing:2px;text-align:center;padding:12px;border-radius:14px;border:2px solid #4d7291;background:#0f2236;color:#fff;min-height:56px}#lk-f button,.go2{background:var(--hot)!important;color:#16202b!important;min-height:56px;font-size:19px}
 .lk-e{color:#ffb4a2!important;min-height:1.5em;font-weight:700}.lk-s{font-size:15px}.lk-s a{color:#b9dcd9}
+.note.ig{background:#fde7e0}.igc{display:block;margin-top:8px;color:var(--ink,#16324f)}
 .note{background:var(--mint);border-radius:16px;padding:16px 18px;margin-top:22px;font-size:16px}
 @media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.ph{max-width:none;aspect-ratio:16/10;object-position:var(--p2);grid-row:2}.hero .wrap>div:last-child{grid-row:3}.go{max-width:none}.hab .pair{grid-template-columns:1fr}}
 </style>
@@ -68,6 +69,7 @@ button.ghost,a.ghost{background:var(--mint);color:var(--ink)}
     <button class="go" id="t-go">מתחילים</button>
     <div class="row"><button class="ghost" id="t-demo" hidden>לראות את אדם מדגים</button><button class="ghost" id="t-done">סימון היום כבוצע</button><button class="ghost" id="t-next" hidden>ליום הבא</button><button class="ghost" id="t-back" hidden>חזרה ליום שלי</button></div>
     <div id="t-course" hidden></div>
+    <div class="note ig" id="t-ig" hidden><b id="ig-h"></b><p style="margin:6px 0 12px">אני רוצה לשמוע מכם: איך מרגיש לכם התרגול, מה עובד ומה הייתם משנים. כתבו לי הודעה באינסטגרם, אני קורא הכול.</p><button class="btn" data-ig>💬 לכתוב לאדם באינסטגרם</button><small class="igc" hidden>העתקתי לכם הודעה מוכנה. רק להדביק ולשלוח 🙂</small></div>
     <div class="note" id="t-check" hidden data-off><b>בוקר טוב.</b> עוד לא מילאתם את הבדיקה של היום, חצי דקה. <a href="#me" style="color:var(--teal);font-weight:700">לבדיקה</a></div>
     <div class="note" id="t-week"></div>
     <div class="note rem" id="t-rem"><b>תזכורת יומית.</b> בוחרים שעה, ו-30 תזכורות נכנסות ליומן בטלפון. בכל אחת כתוב התרגול של אותו יום, עם קישור ישר אליו.<div class="row" style="margin-top:12px;align-items:center"><label style="display:flex;align-items:center;gap:8px;font-weight:700">שעה <input type="time" value="08:00" class="rt"></label><button class="ral">להוסיף ליומן</button></div><p class="soft rok" style="margin-top:8px;font-size:15px" hidden>נשלח ליומן. אם נפתח קובץ, לוחצים עליו ובוחרים "הוספה" או "ייבוא".</p></div>
@@ -124,7 +126,7 @@ button.link{background:none;color:var(--teal);padding:0;min-height:44px;text-dec
 <div id="me-hab"></div><div id="me-join"><form class="join" data-join><b>רוצים לקבל ממני עוד?</b><p>תכנים, טיפים ועדכונים על סדנאות וקורסים. לא חובה.</p><input name="n" required maxlength="80" autocomplete="name" placeholder="שם" aria-label="שם"><input name="e" type="email" required maxlength="120" autocomplete="email" dir="ltr" placeholder="מייל" aria-label="מייל"><input name="p" type="tel" maxlength="30" autocomplete="tel" dir="ltr" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"><label class="jc"><input type="checkbox" name="c" required><span>אני מאשר/ת לקבל מאדם ברוטמן דיוור, תכנים והצעות במייל ובוואטסאפ. אפשר להסיר את עצמי בכל רגע.</span></label><button>להצטרף</button><p class="jok" hidden>תודה! נרשמתם 🙏</p><p class="jer" hidden>משהו לא עבד. נסו שוב מאוחר יותר.</p></form></div><div class="note rem" id="me-rem"><b>תזכורת יומית.</b> בוחרים שעה, ו-30 תזכורות נכנסות ליומן בטלפון. בכל אחת כתוב התרגול של אותו יום, עם קישור ישר אליו.<div class="row" style="margin-top:12px;align-items:center"><label style="display:flex;align-items:center;gap:8px;font-weight:700">שעה <input type="time" value="08:00" class="rt"></label><button class="ral">להוסיף ליומן</button></div><p class="soft rok" style="margin-top:8px;font-size:15px" hidden>נשלח ליומן. אם נפתח קובץ, לוחצים עליו ובוחרים "הוספה" או "ייבוא".</p></div><div id="me-course"></div>
 <div class="note"><b>פרטי לגמרי.</b> הסימונים והתשובות נשמרים רק בדפדפן הזה. אדם ואף אחד אחר לא רואים אותם. אם מוחקים את נתוני הדפדפן או מחליפים מכשיר, הם לא עוברים.</div>
 <div class="note"><b>להוסיף למסך הבית.</b> באייפון: כפתור השיתוף בספארי, ואז "הוספה למסך הבית". באנדרואיד: התפריט של כרום, ואז "הוספה למסך הבית".</div>
-<div class="who" style="margin-top:34px"><img class="av" src="img/adam.jpg" alt="אדם ברוטמן"><div><h2>אדם ברוטמן</h2><p class="soft" style="margin-top:6px">מאמן כושר, מטפל שיאצו ומנחה סדנאות נשימה וקור.</p><a class="btn go2" id="fb" hidden target="_blank" rel="noopener" style="margin-top:12px">ספרו לי מה חשבתם</a><button class="link" id="hi-again">איך זה עובד: ההסבר מההתחלה</button></div></div>
+<div class="who" style="margin-top:34px"><img class="av" src="img/adam.jpg" alt="אדם ברוטמן"><div><h2>אדם ברוטמן</h2><p class="soft" style="margin-top:6px">מאמן כושר, מטפל שיאצו ומנחה סדנאות נשימה וקור.</p><button class="btn go2" id="fb" data-ig hidden style="margin-top:12px">💬 ספרו לי מה חשבתם, באינסטגרם</button><small class="igc" hidden>העתקתי לכם הודעה מוכנה. רק להדביק ולשלוח 🙂</small><button class="link" id="hi-again">איך זה עובד: ההסבר מההתחלה</button></div></div>
 <div class="row"><a class="btn ghost" href="https://adambrutmann.com/" target="_blank" rel="noopener">לאתר של אדם</a><button class="ghost" id="reset">איפוס ההתקדמות</button></div></div></section>
 </main>
 
@@ -221,7 +223,7 @@ dialog.lite{background:var(--bg);color:var(--ink)}#mq .ttl{display:flex;justify-
 <p>📱 <b>להוסיף למסך הבית.</b> באייפון: כפתור השיתוף בספארי, ואז "הוספה למסך הבית". באנדרואיד: התפריט של כרום, ואז "הוספה למסך הבית".</p>
 <p>⏰ <b>לבחור שעה קבועה.</b> במסך "היום" יש כרטיס "תזכורת יומית", ו-30 תזכורות נכנסות ליומן.</p>
 <p>🌿 <b>עדינות.</b> מכניסים אוויר מהאף ומוציאים מהפה. סחרחורת או אי-נוחות? עוצרים ונושמים רגיל.</p>
-<p id="fb-tip" hidden>💬 <b>מה דעתכם?</b> חשוב לי לשמוע. במסך "הדרך שלי" יש כפתור "ספרו לי מה חשבתם".</p>
+<p id="fb-tip" hidden>💬 <b>מה דעתכם?</b> חשוב לי לשמוע. בימים 10, 20 ו-30 אבקש מכם לכתוב לי באינסטגרם, ובמסך "הדרך שלי" יש כפתור לזה תמיד.</p>
 <form class="join" data-join><b>רוצים לקבל ממני עוד?</b><p>תכנים, טיפים ועדכונים על סדנאות וקורסים. לא חובה.</p><input name="n" required maxlength="80" autocomplete="name" placeholder="שם" aria-label="שם"><input name="e" type="email" required maxlength="120" autocomplete="email" dir="ltr" placeholder="מייל" aria-label="מייל"><input name="p" type="tel" maxlength="30" autocomplete="tel" dir="ltr" placeholder="טלפון (לא חובה)" aria-label="טלפון, לא חובה"><label class="jc"><input type="checkbox" name="c" required><span>אני מאשר/ת לקבל מאדם ברוטמן דיוור, תכנים והצעות במייל ובוואטסאפ. אפשר להסיר את עצמי בכל רגע.</span></label><button>להצטרף</button><p class="jok" hidden>תודה! נרשמתם 🙏</p><p class="jer" hidden>משהו לא עבד. נסו שוב מאוחר יותר.</p></form><button class="go" id="hi-go">מתחילים את יום 1</button><p class="priv" id="priv">האפליקציה סופרת באופן אנונימי כמה אנשים מתרגלים בכל יום, בלי שם ובלי פרטים. התשובות שלכם לשאלון הבוקר נשארות רק אצלכם בטלפון.</p></div></section>
 <div class="tnav"><div class="tdots" id="hi-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div><button id="hi-next" autofocus>הבא</button></div>
 </div></dialog>
@@ -369,7 +371,7 @@ function draw(){
  $('t-steps').innerHTML=d[3].map(s=>`<li>${s}</li>`).join('');
  const ph=PH[wk(i)],im=$('t-ph');if(!im.src.endsWith(ph[0]+'.jpg'))im.src=`img/${ph[0]}.jpg`;im.alt=ph[3];im.style.setProperty('--p1',ph[1]);im.style.setProperty('--p2',ph[2]);
  $('t-week').innerHTML=`<div class="who"><img class="av" src="img/adam.jpg" alt="אדם"><div><b>${i>27?'':`שבוע ${wk(i)+1}: `}${W[wk(i)][0]}.</b> ${W[wk(i)][1]}${wk(i)===1?' <button class="link" data-go="s-sleep">לכל הטיפים לשינה</button>':''}</div></div>`;
- $('t-course').hidden=i!==29;habs(i);
+ $('t-course').hidden=i!==29;$('t-ig').hidden=!IG||!IGD.includes(i);$('ig-h').textContent=i===29?'סיימתם! ספרו לי איך היה':'יום '+(i+1)+': איך הולך לכם?';habs(i);
  const x=act(d[2]),o=$('t-go');
  const n=document.createElement('button');n.id='t-go';n.className='go';
  if(x){n.textContent=x[0];n.onclick=x[1]}else{n.textContent=f?'בוצע':'עשיתי את זה';n.onclick=()=>mark(i,true)}
@@ -505,8 +507,12 @@ let arm=0;$('reset').onclick=e=>{const b=e.currentTarget;if(!arm){arm=setTimeout
 let tI=0;const TN=5;function tour(n){tI=Math.max(0,Math.min(TN-1,n));document.querySelectorAll('#hi .ts').forEach((x,k)=>x.classList.toggle('on',k===tI));document.querySelectorAll('#hi-dots i').forEach((x,k)=>x.classList.toggle('on',k===tI));$('hi-next').hidden=tI===TN-1;$('hi-skip').hidden=tI===TN-1;$('hi').querySelector('.hi').scrollTop=0;$('hi').scrollTop=0}
 const hiOpen=()=>{tour(0);try{$('hi').showModal()}catch(e){}};$('hi-go').onclick=$('hi-skip').onclick=()=>$('hi').close();$('hi-next').onclick=()=>tour(tI+1);
 {let x0=null;const h=$('hi');h.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});h.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)tour(tI+(dx>0?1:-1))},{passive:true})}
-const FORM=''; // קישור לטופס גוגל של אדם (משוב). ריק = הכפתור מוסתר
-if(FORM){$('fb').href=FORM;$('fb').hidden=false;$('fb-tip').hidden=false}
+const IG='adambrutmann'; // שם המשתמש של אדם באינסטגרם, בלי @. ריק = כפתורי ההודעה מוסתרים
+const IGD=[9,19,29];
+const igMsg=()=>{const n=cur()+1;return `היי אדם, אני ביום ${n} ב"30 יום עם אדם".\nאיך מרגיש לי: \nמה הייתי משנה: `};
+if(IG){$('fb').hidden=false;$('fb-tip').hidden=false;
+document.querySelectorAll('[data-ig]').forEach(bt=>bt.onclick=()=>{const t=igMsg(),go=()=>{const m=bt.parentNode.querySelector('.igc');if(m)m.hidden=false;window.open('https://ig.me/m/'+IG,'_blank','noopener')};
+try{navigator.clipboard.writeText(t).then(go,go)}catch(e){go()}})}
 const INTRO_VID='vid/how.mp4';if(INTRO_VID){$('hi-vid').hidden=false;$('hi-vid').onclick=()=>openV(INTRO_VID,'איך זה עובד')}
 $('hi').addEventListener('close',()=>{st.hi=1;save()});$('hi-again').onclick=hiOpen;
 // access codes: sha256 of the code (upper case, no spaces or dashes) -> last valid day ('' = no end)
